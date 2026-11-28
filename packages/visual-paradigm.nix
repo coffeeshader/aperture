@@ -12,7 +12,7 @@
 
 let
   version = "18.1";
-  build = "20261012";
+  build = "20261201";
   runtimePath = lib.makeBinPath [
     coreutils
     gnused
@@ -40,7 +40,7 @@ stdenv.mkDerivation {
     url = "https://eu10-dl.visual-paradigm.com/visual-paradigm/vp${version}/${build}/Visual_Paradigm_${
       builtins.replaceStrings [ "." ] [ "_" ] version
     }_${build}_Linux64_InstallFree.tar.gz";
-    hash = "sha256-w2kI9SXsqietjlq+IbbFjNYfGFVHZRJ0J4yfLNj8D6k=";
+    hash = "sha256-Ya01RBOnxD8hhWP8oq2NmKmOWr5U3Ni27ZjvAqYQRg4=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
