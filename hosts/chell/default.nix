@@ -13,10 +13,6 @@
     ../../modules/yubikey.nix
   ];
 
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.systemd-boot.editor = false;
-  boot.loader.efi.canTouchEfiVariables = true;
-
   boot.initrd.luks.devices."luks-03a95711-7069-4e50-8c7a-72773eb452f0".allowDiscards = true;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;

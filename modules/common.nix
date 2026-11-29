@@ -44,6 +44,15 @@ in
     inputs.emacs-overlay.overlays.emacs
   ];
 
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      editor = false;
+      configurationLimit = 10;
+    };
+    efi.canTouchEfiVariables = true;
+  };
+
   networking.networkmanager.enable = true;
 
   zramSwap.enable = true;
