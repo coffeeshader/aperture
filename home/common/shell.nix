@@ -42,7 +42,7 @@ in
 
     extraConfig = ''
       def nru [] {
-        let flake = ($env.NH_FLAKE? | default ($env.HOME | path join "aperture"))
+        let flake = ($env.NH_FLAKE? | default "${config.repo.root}")
         let lock = ".tack/pins.lock.json"
         do { cd $flake; tack update }
         nh os switch $flake
