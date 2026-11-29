@@ -27,6 +27,7 @@
 
   home.packages = [
     pkgs.fastfetch
+    pkgs.fd
     pkgs.ripgrep
   ];
 
