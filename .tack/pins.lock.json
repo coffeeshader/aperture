@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "catppuccin-discord": "github:catppuccin/discord"
+    "catppuccin-discord": "github:catppuccin/discord/gh-pages"
   },
   "autolith": {
     "type": "github",
@@ -22,12 +22,12 @@
     "type": "github",
     "owner": "catppuccin",
     "repo": "discord",
-    "rev": "b9b5547f0b32296d2389716ef606de87b3c1e7c7",
-    "narHash": "sha256-rxvHIifq5CYIBPwFA2SpOrWT+sG/z0ItXT3sx2wbEqg=",
-    "lastModified": 1770426312,
+    "rev": "0d8c7aaea33c655bb9e4c93d352a28f3baa69a75",
+    "narHash": "sha256-HNQkVH8nOKBuP9cQ6Z9ZmwXDkvi2r0mre9ParFmLXf0=",
+    "lastModified": 1770426332,
     "archive": {
-      "hash": "sha256-pM6w5oMfYRQK76Y6Cb+KC0JZL5zTWbkZ6AP5Q1CgDEk=",
-      "outHash": "sha256-Xp4hKMuIf8dBzd2KBPSL8J+mZmHd0fl7oeL9K9LhQ9Y="
+      "hash": "sha256-AdCcrY77j50dnhJGcj1UIcOCYPhEfgf1q5Lgu/FQJ6M=",
+      "outHash": "sha256-qVdEF4LRVx2hwjx43N8uawrbs4STiW3TGyKQce7zbaA="
     },
     "public": true
   },

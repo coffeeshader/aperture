@@ -15,7 +15,7 @@ follows = { home-manager = "home-manager" }
 url = "github:catppuccin/nix"
 
 [inputs.catppuccin-discord]
-url = "github:catppuccin/discord"
+url = "github:catppuccin/discord/gh-pages"
 type = "fetch"
 
 [inputs.millennium]
