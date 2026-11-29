@@ -11,6 +11,11 @@ let
       . "${config.home.profileDirectory}/etc/profile.d/hm-session-vars.sh"
     fi
   '';
+
+  devEnvironments =
+    builtins.attrNames (import ../../packages/environments.nix { inherit pkgs; })
+    |> map (name: ''"${name}"'')
+    |> lib.concatStringsSep " ";
 in
 {
   programs.bat.enable = true;
@@ -49,7 +54,7 @@ in
 
 
       def --wrapped dev [environment: string, ...args: string] {
-        let environments = ["rust" "c" "zig" "odin" "java"]
+        let environments = [${devEnvironments}]
         if $environment not-in $environments {
           error make {
             msg: $"unknown environment '($environment)', expected one of: ($environments | str join ', ')"
