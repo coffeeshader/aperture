@@ -10,10 +10,7 @@ let
   # The emacs-overlay's igc snapshot lags behind feature/igc3.
   emacsIgcPgtk =
     let
-      inherit ((builtins.fetchTree (lib.importJSON ../../.tack/pins.lock.json).emacs-igc-src))
-        lastModifiedDate
-        ;
-      version = "${lib.substring 0 8 lastModifiedDate}.0";
+      version = "0-unstable-${lib.substring 0 8 inputs._meta.emacs-igc-src.rev}";
     in
     pkgs.emacs-igc-pgtk.overrideAttrs (old: {
       inherit version;
