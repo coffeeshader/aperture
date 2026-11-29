@@ -31,7 +31,20 @@
     boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
   };
 
-  powerManagement.cpuFreqGovernor = "performance";
+  fileSystems."/".options = [
+    "noatime"
+    "compress=zstd"
+  ];
+  fileSystems."/home".options = [
+    "noatime"
+    "compress=zstd"
+  ];
+  fileSystems."/nix".options = [
+    "noatime"
+    "compress=zstd"
+  ];
+
+  services.btrfs.autoScrub.enable = true;
 
   hardware.openrazer = {
     enable = true;
