@@ -1,4 +1,7 @@
 {
+  "$declared": {
+    "catppuccin-discord": "github:catppuccin/discord"
+  },
   "autolith": {
     "type": "github",
     "owner": "lambda-symbolics",
@@ -14,6 +17,19 @@
     "rev": "52d3e4d6acd366265fdb19e64c660b40c5ba4ee4",
     "narHash": "sha256-ttivMJX0RaqFVnq08hWVlxAZA3wFN/1MA1ryrm3MwzA=",
     "lastModified": 1795767995
+  },
+  "catppuccin-discord": {
+    "type": "github",
+    "owner": "catppuccin",
+    "repo": "discord",
+    "rev": "b9b5547f0b32296d2389716ef606de87b3c1e7c7",
+    "narHash": "sha256-rxvHIifq5CYIBPwFA2SpOrWT+sG/z0ItXT3sx2wbEqg=",
+    "lastModified": 1770426312,
+    "archive": {
+      "hash": "sha256-pM6w5oMfYRQK76Y6Cb+KC0JZL5zTWbkZ6AP5Q1CgDEk=",
+      "outHash": "sha256-Xp4hKMuIf8dBzd2KBPSL8J+mZmHd0fl7oeL9K9LhQ9Y="
+    },
+    "public": true
   },
   "emacs-igc-src": {
     "type": "github",

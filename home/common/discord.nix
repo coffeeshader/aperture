@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -49,10 +50,7 @@ let
   oledTheme =
     pkgs.runCommand "${themeName}.css"
       {
-        src = pkgs.fetchurl {
-          url = "https://raw.githubusercontent.com/catppuccin/discord/0d8c7aaea33c655bb9e4c93d352a28f3baa69a75/dist/catppuccin-${flavor}-${accent}.theme.css";
-          hash = "sha256-kX6O2wxQpZvCF2RjsP4yH+Ojvijd8KJ/uCVu/VObTOg=";
-        };
+        src = "${inputs.catppuccin-discord}/dist/catppuccin-${flavor}-${accent}.theme.css";
       }
       ''
         sed ${sedArgs} "$src" > "$out"

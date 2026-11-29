@@ -14,6 +14,10 @@ follows = { home-manager = "home-manager" }
 [inputs.catppuccin]
 url = "github:catppuccin/nix"
 
+[inputs.catppuccin-discord]
+url = "github:catppuccin/discord"
+type = "fetch"
+
 [inputs.millennium]
 url = "github:SteamClientHomebrew/Millennium"
 dir = "packages/nix"
