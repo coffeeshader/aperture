@@ -30,7 +30,10 @@ let
 
   helium-image = pkgs.writeShellApplication {
     name = "helium-image";
-    runtimeInputs = [ pkgs.coreutils ];
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.findutils
+    ];
     text = ''
       src=$(realpath -- "$1")
       name=$(basename -- "$src")
@@ -42,7 +45,10 @@ let
         img=image; fit="Math.min(1, s)"
       fi
 
-      dir=$(mktemp -d "''${XDG_RUNTIME_DIR:-/tmp}/helium-image.XXXXXX")
+      base="''${XDG_RUNTIME_DIR:-/tmp}/helium-image"
+      mkdir -p -- "$base"
+      find "$base" -mindepth 1 -maxdepth 1 -type d -mmin +60 -exec rm -rf -- {} +
+      dir=$(mktemp -d "$base/XXXXXX")
       ln -s -- "$src" "$dir/$img"
 
       title=''${name//&/&amp;}
