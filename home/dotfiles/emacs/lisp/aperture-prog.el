@@ -45,7 +45,8 @@
 (use-package flymake
   :defer t
   :config
-  (setopt flymake-margin-indicators-string '((error "x" compilation-error)
+  (setopt flymake-indicator-type 'margins
+          flymake-margin-indicators-string '((error "x" compilation-error)
                                              (warning "!" compilation-warning)
                                              (note "!" compilation-info)))
   (put 'eglot-flymake-backend 'flymake-always-safe t))
@@ -69,7 +70,6 @@
 (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
 (add-to-list 'major-mode-remap-alist '(java-mode . java-ts-mode))
-(add-to-list 'major-mode-remap-alist '(rust-mode . rust-ts-mode))
 
 (setq-default c-ts-mode-indent-style 'bsd
               c-ts-indent-offset 4)

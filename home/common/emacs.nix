@@ -78,8 +78,8 @@ in
   services.emacs.enable = true;
 
   home.sessionVariables = {
-    EDITOR = "emacsclient -c";
-    VISUAL = "emacsclient -c";
+    EDITOR = "emacsclient -c -a \"\"";
+    VISUAL = "emacsclient -c -a \"\"";
   };
 
   xdg.configFile."emacs/early-init.el".source =

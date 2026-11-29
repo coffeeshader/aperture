@@ -76,8 +76,7 @@
   (setq calendar-week-start-day 1))
 
 (use-package org-roam
-  :defer t
-  :commands (org-roam-buffer-toggle org-roam-tag-add org-roam-alias-add)
+  :after org
   :init
   (setq org-roam-directory (file-truename "~/Notes")
         org-roam-db-location

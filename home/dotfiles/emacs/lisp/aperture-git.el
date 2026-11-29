@@ -8,7 +8,12 @@
   (setq auth-sources '("secrets:Companion Cube")))
 
 (use-package forge
-  :after magit
+  :defer t
+  :init
+  (add-hook 'magit-status-mode-hook
+            (defun aperture-load-forge ()
+              (remove-hook 'magit-status-mode-hook #'aperture-load-forge)
+              (require 'forge)))
   :config
   (add-to-list 'forge-alist
                '("github-uni" "api.github.com" "github.com" forge-github-repository)))

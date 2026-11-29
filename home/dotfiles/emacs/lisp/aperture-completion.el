@@ -19,7 +19,9 @@
 
 (use-package orderless
   :init
-  (setq completion-styles '(orderless basic)))
+  (setq completion-styles '(orderless basic)
+        completion-category-defaults nil
+        completion-category-overrides '((file (styles orderless partial-completion basic)))))
 
 (use-package consult
   :bind (:map minibuffer-local-map
