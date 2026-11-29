@@ -17,6 +17,11 @@
       output.eDP-2.vrrpolicy.always
   '';
 
+  plasma.panel = {
+    location = "bottom";
+    lengthMode = "fit";
+  };
+
   theme.oled = false;
   theme.font = {
     family = "CommitMonoAperture";

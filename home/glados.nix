@@ -44,6 +44,13 @@ in
 
   programs.plasma.startup.startupScript.monitor.text = lib.getExe apply-display-settings;
 
+  plasma.panel = {
+    location = "top";
+    lengthMode = "custom";
+    minLength = 1355;
+    maxLength = 3879;
+  };
+
   theme.oled = true;
   theme.font = {
     family = "CommitMonoAperture";
