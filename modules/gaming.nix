@@ -1,7 +1,14 @@
-{ pkgs, inputs, ... }:
+{
+  pkgs,
+  inputs,
+  user,
+  ...
+}:
 
 {
   nixpkgs.overlays = [ inputs.millennium.overlays.default ];
+
+  users.users.${user}.extraGroups = [ "gamemode" ];
 
   boot.kernelModules = [ "ntsync" ];
 
