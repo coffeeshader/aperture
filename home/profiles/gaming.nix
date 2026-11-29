@@ -4,8 +4,10 @@ let
   color = name: config.theme.palette.${name};
 in
 {
-
-  home.packages = [ pkgs.osu-lazer-bin ];
+  home.packages = [
+    pkgs.osu-lazer-bin
+    pkgs.prismlauncher
+  ];
 
   programs.mangohud = {
     enable = true;
