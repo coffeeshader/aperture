@@ -9,30 +9,9 @@ let
 
   themeName = "catppuccin-${flavor}";
 
-  mocha = {
-    base = "1e1e2e";
-    mantle = "181825";
-    text = "cdd6f4";
-    overlay0 = "6c7086";
-    surface2 = "585b70";
-    mauve = "cba6f7";
-    lavender = "b4befe";
-    sky = "89dceb";
-    yellow = "f9e2af";
-    blue = "89b4fa";
-    pink = "f5c2e7";
-    red = "f38ba8";
-    green = "a6e3a1";
-  };
+  p = config.theme.paletteOled |> lib.mapAttrs (_: hex: "#${hex}");
 
-  p = lib.throwIf (flavor != "mocha") "rmpc theme colors are hardcoded for mocha, got ${flavor}" (
-    (
-      mocha // lib.optionalAttrs config.theme.oled (config.theme.oledColors |> lib.mapAttrs (_: c: c.to))
-    )
-    |> lib.mapAttrs (_: hex: "#${hex}")
-  );
-
-  band = "#${mocha.mantle}";
+  band = "#${config.theme.palette.mantle}";
 
   theme = ''
     #![enable(implicit_some)]
