@@ -84,7 +84,8 @@
                           (or (getenv "XDG_CACHE_HOME") "~/.cache")))
 
   :config
-  (setq org-roam-completion-everywhere t
+  (setq org-roam-list-files-commands '(fd rg find)
+        org-roam-completion-everywhere t
         org-roam-dailies-directory "daily/"
         org-roam-dailies-capture-templates
         '(("d" "default" entry "* %<%H:%M> %?"

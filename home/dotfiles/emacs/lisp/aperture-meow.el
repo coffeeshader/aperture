@@ -41,6 +41,7 @@
    '("r p" . previous-error)
    '("s l" . consult-line)
    '("s r" . consult-ripgrep)
+   '("s f" . consult-fd)
    '("s i" . consult-imenu)
    '("s I" . consult-imenu-multi)
    '("s g" . consult-goto-line)
