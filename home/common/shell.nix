@@ -94,7 +94,7 @@ in
 
   xdg.configFile."yash/rc".text = hmSessionVars + ''
 
-    if command -v nu >/dev/null 2>&1 && [ "$(ps -o comm= -p $PPID)" != "nu" ]; then
+    if [ "''${TERM:-}" != "dumb" ] && command -v nu >/dev/null 2>&1 && [ "$(ps -o comm= -p $PPID)" != "nu" ]; then
       exec nu
     fi
   '';
