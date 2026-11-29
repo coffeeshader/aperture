@@ -10,7 +10,6 @@
     ../../modules/codex.nix
     ../../modules/desktop-kde.nix
     ../../modules/gaming.nix
-    ../../modules/vr.nix
     ../../modules/yubikey.nix
   ];
 
