@@ -5,17 +5,18 @@
               tab-always-indent 'complete)
 
 ;;;; Save information across sessions
-(save-place-mode t)
+(save-place-mode 1)
+(savehist-mode 1)
 
-(global-auto-revert-mode t)
+(global-auto-revert-mode 1)
 
 (use-package recentf
-  :defer t
   :config
   (add-to-list 'recentf-exclude
                (lambda (file)
                  (and (not (file-remote-p file))
-                      (file-in-directory-p file "~/Notes")))))
+                      (file-in-directory-p file "~/Notes"))))
+  (recentf-mode 1))
 
 ;;;; etc
 (setopt custom-file (expand-file-name "emacs/custom.el"

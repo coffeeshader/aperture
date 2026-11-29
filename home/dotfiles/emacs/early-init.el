@@ -2,9 +2,9 @@
 
 ;; Remove unwanted/unneeded UI elements
 
-(tool-bar-mode -1)
-(menu-bar-mode -1)
-(scroll-bar-mode -1)
+(push '(tool-bar-lines . 0) default-frame-alist)
+(push '(menu-bar-lines . 0) default-frame-alist)
+(push '(vertical-scroll-bars) default-frame-alist)
 
 (setopt inhibit-startup-screen t
         initial-scratch-message nil
@@ -28,6 +28,7 @@
 
 (add-hook 'emacs-startup-hook
           (lambda ()
-            (setq file-name-handler-alist old-file-name-handler)))
+            (setq file-name-handler-alist
+                  (delete-dups (append file-name-handler-alist old-file-name-handler)))))
 
 (provide 'early-init)

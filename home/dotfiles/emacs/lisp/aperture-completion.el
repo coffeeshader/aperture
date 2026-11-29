@@ -9,6 +9,14 @@
   :init
   (vertico-mode 1))
 
+(use-package vertico-directory
+  :after vertico
+  :bind (:map vertico-map
+              ("RET" . vertico-directory-enter)
+              ("DEL" . vertico-directory-delete-char)
+              ("M-DEL" . vertico-directory-delete-word))
+  :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
+
 (use-package orderless
   :init
   (setq completion-styles '(orderless basic)))
@@ -31,6 +39,8 @@
         corfu-cycle t)
   (global-corfu-mode 1)
   :config
-  (corfu-popupinfo-mode 1))
+  (corfu-history-mode 1)
+  (corfu-popupinfo-mode 1)
+  (add-hook 'meow-insert-exit-hook #'corfu-quit))
 
 (provide 'aperture-completion)

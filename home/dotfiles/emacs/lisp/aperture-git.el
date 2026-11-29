@@ -3,7 +3,8 @@
 ;;;; Git
 
 (use-package auth-source
-  :config
+  :defer t
+  :init
   (setq auth-sources '("secrets:Companion Cube")))
 
 (use-package forge

@@ -14,7 +14,7 @@
                           (bookmarks . 5)
                           (recents   . 6)
                           (agenda    . 7))
-        dashboard-agenda-prefix-format " %i %(my/org-agenda-title) %s ")
+        dashboard-agenda-prefix-format " %i %(aperture-org-agenda-title) %s ")
   ;; emacsclient frames (no file args) open on the dashboard too
   (setq initial-buffer-choice (lambda () (get-buffer-create dashboard-buffer-name)))
   (dashboard-setup-startup-hook))

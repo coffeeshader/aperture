@@ -2,7 +2,7 @@
 
 ;;;; org-mode
 
-(defun my/org-agenda-title ()
+(defun aperture-org-agenda-title ()
   "Note title for agenda lines, padded to a fixed width."
   (truncate-string-to-width
    (or (and (derived-mode-p 'org-mode)
@@ -38,10 +38,10 @@
         org-agenda-skip-deadline-if-done t
         org-deadline-warning-days 7
         org-agenda-prefix-format
-        '((agenda . " %i %(my/org-agenda-title) %?-12t% s")
-          (todo   . " %i %(my/org-agenda-title) ")
-          (tags   . " %i %(my/org-agenda-title) ")
-          (search . " %i %(my/org-agenda-title) "))
+        '((agenda . " %i %(aperture-org-agenda-title) %?-12t% s")
+          (todo   . " %i %(aperture-org-agenda-title) ")
+          (tags   . " %i %(aperture-org-agenda-title) ")
+          (search . " %i %(aperture-org-agenda-title) "))
         org-agenda-tags-column 0
         org-agenda-block-separator ?─
         org-agenda-time-grid
