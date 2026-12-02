@@ -62,6 +62,7 @@ in
         org-roam
         org-modern
         org-appear
+        org-fragtog
 
         (treesit-grammars.with-grammars (
           grammars: with grammars; [

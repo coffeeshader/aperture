@@ -9,6 +9,16 @@
         ulem
         ec
         cm-super
+        dvisvgm
+        amsmath
+        amsfonts
+        xcolor
+        newtx
+        fontaxes
+        xkeyval
+        etoolbox
+        xstring
+        kastrup
       ]
     ))
     pkgs.typst

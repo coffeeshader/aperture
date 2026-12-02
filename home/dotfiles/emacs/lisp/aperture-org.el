@@ -23,9 +23,26 @@
         org-hide-emphasis-markers t
         org-startup-indented t
         org-startup-with-link-previews t
+        org-startup-with-latex-preview t
         org-startup-folded 'overview
         org-edit-src-content-indentation 0
-        org-yank-image-save-method "images")
+        org-yank-image-save-method "images"
+        org-preview-latex-default-process 'dvisvgm
+        org-preview-latex-image-directory
+        (expand-file-name "emacs/ltximg/"
+                          (or (getenv "XDG_CACHE_HOME") "~/.cache")))
+  (setf (plist-get org-format-latex-options :scale) 3.1
+        (plist-get org-format-latex-options :background) "Transparent")
+  (setq org-latex-default-packages-alist
+        (seq-remove (lambda (pkg) (and (consp pkg) (equal (cadr pkg) "amssymb")))
+                    org-latex-default-packages-alist))
+  (add-to-list 'org-latex-packages-alist '("" "newtxmath" t))
+  (define-advice org--make-preview-overlay (:after (beg &rest _) aperture-hidpi)
+    "Draw LaTeX previews at half size so they're sharp on scaled displays."
+    (dolist (ov (overlays-at beg))
+      (when (eq (overlay-get ov 'org-overlay-type) 'org-latex-overlay)
+        (overlay-put ov 'display
+                     (append (overlay-get ov 'display) '(:scale 0.5))))))
 
   (setq org-todo-keywords
         '((sequence "TODO(t)" "NEXT(n)" "WAIT(w@)" "|" "DONE(d)" "CANCELLED(c@)"))
@@ -67,6 +84,8 @@
         org-refile-targets '((org-agenda-files :maxlevel . 2)))
 
   (with-eval-after-load 'catppuccin-theme
+    (setf (plist-get org-format-latex-options :foreground)
+          (catppuccin-get-color 'rosewater))
     (when (boundp 'aperture-accent)
       (pcase-dolist (`(,face . ,color)
                      `((org-document-title . ,aperture-accent)
@@ -114,5 +133,8 @@
 
 (use-package org-appear
   :hook (org-mode . org-appear-mode))
+
+(use-package org-fragtog
+  :hook (org-mode . org-fragtog-mode))
 
 (provide 'aperture-org)
