@@ -101,6 +101,7 @@ in
   xdg.configFile."emacs/theme.el".text = ''
     ;;; -*- lexical-binding: t; -*-
     (setq catppuccin-flavor '${config.catppuccin.flavor})
+    (defvar aperture-accent '${config.catppuccin.accent})
   ''
   + lib.optionalString config.theme.oled (
     config.theme.oledColors

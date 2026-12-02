@@ -2,6 +2,8 @@
 
 ;;;; org-mode
 
+(defvar aperture-accent)
+
 (defun aperture-org-agenda-title ()
   "Note title for agenda lines, padded to a fixed width."
   (truncate-string-to-width
@@ -62,7 +64,19 @@
            "* TODO %?\n%U" :empty-lines 1)
           ("l" "Task with link" entry (file "~/Notes/inbox.org")
            "* TODO %?\n%U\n%a" :empty-lines 1))
-        org-refile-targets '((org-agenda-files :maxlevel . 2))))
+        org-refile-targets '((org-agenda-files :maxlevel . 2)))
+
+  (with-eval-after-load 'catppuccin-theme
+    (when (boundp 'aperture-accent)
+      (pcase-dolist (`(,face . ,color)
+                     `((org-document-title . ,aperture-accent)
+                       (org-level-1        . ,aperture-accent)
+                       (org-level-2        . blue)
+                       (org-level-3        . lavender)
+                       (org-level-4        . sapphire)
+                       (org-code           . teal)
+                       (org-verbatim       . teal)))
+        (set-face-attribute face nil :foreground (catppuccin-get-color color))))))
 
 (use-package ox-latex
   :defer t

@@ -30,6 +30,7 @@
 (use-package catppuccin-theme
   :config
   (load (locate-user-emacs-file "theme") 'noerror)
+  (defvar aperture-accent 'mauve)
   (load-theme 'catppuccin :no-confirm))
 
 (use-package ligature
@@ -56,13 +57,13 @@
   (doom-modeline-height 28)
   (doom-modeline-buffer-file-name-style 'truncate-with-project)
   :config
-  (let ((accent (catppuccin-get-color 'mauve)))
+  (let ((accent (catppuccin-get-color aperture-accent)))
     (set-face-attribute 'doom-modeline-project-dir nil :foreground accent :inherit 'bold)
     (set-face-attribute 'doom-modeline-bar nil :background accent))
   (set-face-attribute 'doom-modeline-meow-normal-state nil
                       :foreground (catppuccin-get-color 'blue))
   (set-face-attribute 'doom-modeline-vcs-default nil
-                      :foreground (catppuccin-get-color 'mauve))
+                      :foreground (catppuccin-get-color aperture-accent))
   (define-advice doom-modeline-vcs-icon (:filter-args (args) aperture-recolor)
     "Draw the git icon in the branch name's face instead of `doom-modeline-info'."
     (pcase-let ((`(,icon ,unicode ,text ,face ,icon-set) args))
