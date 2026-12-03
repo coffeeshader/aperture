@@ -54,7 +54,11 @@ in
   };
 
   networking.networkmanager.enable = true;
-  services.resolved.enable = true;
+
+  services.resolved = {
+    enable = true;
+    settings.Resolve.LLMNR = "false";
+  };
 
   zramSwap.enable = true;
 
