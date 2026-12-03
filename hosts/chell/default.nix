@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../../modules/audio.nix
     ../../modules/vpn.nix
+    ../../modules/tailscale.nix
     ../../modules/syncthing.nix
     ../../modules/claude-code.nix
     ../../modules/codex.nix
