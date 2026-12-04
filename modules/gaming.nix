@@ -10,7 +10,6 @@ in
     m.steam
     m.mangohud
     m.prismlauncher
-    m.osu
   ];
 
   flake.nixosModules.steam =
@@ -105,11 +104,5 @@ in
     { pkgs, ... }:
     {
       home.packages = [ pkgs.prismlauncher ];
-    };
-
-  flake.homeModules.osu =
-    { pkgs, ... }:
-    {
-      home.packages = [ pkgs.osu-lazer-bin ];
     };
 }
