@@ -21,7 +21,7 @@
 
 (use-package org
   :defer t
-  :commands (org-store-link org-link-preview
+  :commands (org-store-link org-link-preview org-refile
              org-time-stamp org-time-stamp-inactive org-schedule org-deadline)
   :init
   (setq org-directory "~/Notes")

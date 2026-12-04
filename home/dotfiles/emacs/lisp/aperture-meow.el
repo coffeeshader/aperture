@@ -86,6 +86,7 @@
    '("n !" . org-time-stamp-inactive)
    '("n s" . org-schedule)
    '("n e" . org-deadline)
+   '("n w" . org-refile)
    '("d d" . dape)
    '("d b" . dape-breakpoint-toggle)
    '("d s" . dape-next)
