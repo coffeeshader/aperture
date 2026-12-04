@@ -11,6 +11,12 @@
   (interactive)
   (consult-ripgrep org-directory))
 
+(defun aperture-org-todo ()
+  "Change TODO state in org buffers and the agenda."
+  (interactive)
+  (call-interactively
+   (if (derived-mode-p 'org-agenda-mode) #'org-agenda-todo #'org-todo)))
+
 (defun aperture-org-agenda-title ()
   "Note title for agenda lines, padded to a fixed width."
   (truncate-string-to-width
