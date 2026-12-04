@@ -47,6 +47,11 @@ in
         users = [ user ];
       };
 
+      services.syncthing.settings.folders = {
+        Music.type = "sendonly";
+        Vault.type = "sendonly";
+      };
+
       system.stateVersion = "26.05";
     };
 

@@ -6,7 +6,7 @@ in
   flake.nixosModules.base = config.flake.nixosModules.syncthing;
 
   flake.nixosModules.syncthing =
-    { config, ... }:
+    { config, lib, ... }:
     let
       homeDirectory = config.users.users.${user}.home;
 
@@ -48,7 +48,7 @@ in
 
           folders.Music = {
             path = "${homeDirectory}/Music";
-            type = if config.networking.hostName == "glados" then "sendonly" else "receiveonly";
+            type = lib.mkDefault "receiveonly";
             devices = builtins.attrNames devices;
           };
 
@@ -66,7 +66,7 @@ in
 
           folders.Vault = {
             path = "${homeDirectory}/Vault";
-            type = if config.networking.hostName == "glados" then "sendonly" else "receiveonly";
+            type = lib.mkDefault "receiveonly";
             devices = builtins.attrNames devices;
           };
 
