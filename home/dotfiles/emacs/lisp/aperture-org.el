@@ -3,6 +3,13 @@
 ;;;; org-mode
 
 (defvar aperture-accent)
+(defvar org-directory)
+(declare-function consult-ripgrep "consult")
+
+(defun aperture-notes-search ()
+  "Search across `org-directory' with `consult-ripgrep'."
+  (interactive)
+  (consult-ripgrep org-directory))
 
 (defun aperture-org-agenda-title ()
   "Note title for agenda lines, padded to a fixed width."
@@ -16,9 +23,10 @@
   :defer t
   :commands (org-store-link org-link-preview
              org-time-stamp org-time-stamp-inactive org-schedule org-deadline)
+  :init
+  (setq org-directory "~/Notes")
   :config
   (setq org-element-cache-persistent t
-        org-directory "~/Notes"
         org-return-follows-link t
         org-hide-emphasis-markers t
         org-startup-indented t

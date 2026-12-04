@@ -68,6 +68,8 @@
    '("l f" . eglot-format)
    '("l e" . consult-flymake)
    '("n f" . org-roam-node-find)
+   '("n r" . aperture-notes-search)
+   '("n h" . consult-org-heading)
    '("n i" . org-roam-node-insert)
    '("n b" . org-roam-buffer-toggle)
    '("n c" . org-roam-capture)
