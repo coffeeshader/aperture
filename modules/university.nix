@@ -78,9 +78,8 @@
         }
       ];
 
-      xdg.configFile."git/allowed_signers".text = ''
-        1251034@isep.ipp.pt sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINN6cFOQv7hat7VHqin7lLAhy7aAGG4czvs6rvt+/WLpAAAAB3NzaDp1bmk=
-      '';
+      xdg.configFile."git/allowed_signers".text =
+        "1251034@isep.ipp.pt sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAINN6cFOQv7hat7VHqin7lLAhy7aAGG4czvs6rvt+/WLpAAAAB3NzaDp1bmk=";
 
       programs.ssh.settings."github-uni" = {
         HostName = "github.com";
