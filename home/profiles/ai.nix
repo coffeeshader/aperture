@@ -9,6 +9,20 @@
 let
   inherit (config.devEnvironment) directory;
   inherit (config.ai) sandboxWritableRoots;
+
+  autolith = pkgs.symlinkJoin {
+    name = "autolith-wrapped";
+    paths = [ inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+    nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/autolith \
+        --set DO_NOT_TRACK 1 \
+        --set AUTOLITH_TELEMETRY off \
+        --set AUTOLITH_NO_UPDATE_CHECK 1 \
+        --set AUTOLITH_SUPPRESS_UPDATE_OFFER 1
+    '';
+    meta.mainProgram = "autolith";
+  };
 in
 {
   options.ai.sandboxWritableRoots = lib.mkOption {
@@ -42,7 +56,7 @@ in
     programs.codex.enable = true;
 
     home.packages = [
-      inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default
+      autolith
       pkgs.antigravity-cli
     ];
   };
