@@ -1,0 +1,109 @@
+{ config, inputs, ... }:
+let
+  inherit (config.aperture) user;
+  m = config.flake.nixosModules;
+in
+{
+  flake.nixosConfigurations.glados = config.aperture.mkHost {
+    name = "glados";
+    modules = [
+      ./_hardware.nix
+      m.base
+      m.desktop
+      m.vr
+      m.library
+      m.torrent
+      m.glados
+    ];
+  };
+
+  flake.nixosModules.glados =
+    { lib, pkgs, ... }:
+    {
+      boot.kernelPackages =
+        inputs.nix-cachyos-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linuxPackages-cachyos-latest;
+
+      specialisation.linux-latest.configuration = {
+        boot.kernelPackages = lib.mkForce pkgs.linuxPackages_latest;
+      };
+
+      fileSystems."/".options = [
+        "noatime"
+        "compress=zstd"
+      ];
+      fileSystems."/home".options = [
+        "noatime"
+        "compress=zstd"
+      ];
+      fileSystems."/nix".options = [
+        "noatime"
+        "compress=zstd"
+      ];
+
+      services.btrfs.autoScrub.enable = true;
+
+      hardware.openrazer = {
+        enable = true;
+        users = [ user ];
+      };
+
+      system.stateVersion = "26.05";
+    };
+
+  flake.homeModules.glados =
+    { lib, pkgs, ... }:
+    let
+      apply-display-settings = pkgs.writers.writeNuBin "apply-display-settings" {
+        makeWrapperArgs = [
+          "--prefix"
+          "PATH"
+          ":"
+          (lib.makeBinPath [ pkgs.kdePackages.libkscreen ])
+        ];
+      } (builtins.readFile ./apply-display-settings.nu);
+    in
+    {
+      home.packages = [
+        pkgs.razergenie
+        apply-display-settings
+      ];
+
+      programs.plasma.input.mice = [
+        {
+          name = "Razer Razer Viper V3 Pro";
+          vendorId = "1532";
+          productId = "00c1";
+          acceleration = -0.6;
+          accelerationProfile = "none";
+        }
+      ];
+
+      programs.plasma.configFile.kwinrc.Windows_HDR = {
+        MaxLuminance = 560;
+        Reference = 250;
+      };
+
+      programs.plasma.startup.startupScript.monitor.text = lib.getExe apply-display-settings;
+
+      plasma.panel = {
+        location = "top";
+        lengthMode = "custom";
+        minLength = 1355;
+        maxLength = 3879;
+      };
+
+      theme.oled = true;
+      theme.font = {
+        family = "CommitMonoAperture";
+        size = 14;
+      };
+
+      idle = {
+        dimAfter = 90;
+        screenOffAfter = 150;
+        lockAfter = 600;
+      };
+
+      home.stateVersion = "26.05";
+    };
+}

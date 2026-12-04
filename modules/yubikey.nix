@@ -1,5 +1,10 @@
-{ pkgs, ... }:
-
+{ config, ... }:
 {
-  services.udev.packages = [ pkgs.yubikey-personalization ];
+  flake.nixosModules.base = config.flake.nixosModules.yubikey;
+
+  flake.nixosModules.yubikey =
+    { pkgs, ... }:
+    {
+      services.udev.packages = [ pkgs.yubikey-personalization ];
+    };
 }
