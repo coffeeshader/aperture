@@ -132,7 +132,22 @@
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
     "lastModified": 1796087880,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/5n93s9cany9f2c7p98brjdsqn5r0gnx7-source",
+      "narHash": "sha256-1hfBi++GRIE4S5mpQo78GysGNileClRklDSpUr7iTZI=",
+      "lastModified": 1796087880,
+      "patches": [
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/555219",
+          "url": "https://github.com/NixOS/nixpkgs/pull/555219",
+          "file": "patches/nixpkgs/pr-555219.patch",
+          "sha256": "02ad2a9af2af7a2b84dd11a6be5385586d310f3f0b6097711afcb41c5a57cdff",
+          "head": "187a2deb77573de5a819ba2b1ba4c84eb0ae5930"
+        }
+      ],
+      "diff": "5a2063ac30b7d172fa17b6b155ddd4e148d176db4b42f7c9ed738b80e605bbb0"
+    }
   },
   "plasma-manager": {
     "type": "github",

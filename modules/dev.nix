@@ -20,6 +20,7 @@ in
       home.packages = [
         pkgs.nil
         pkgs.nixfmt
+        pkgs.raddebugger
 
         (pkgs.symlinkJoin {
           name = "freeze-wrapped";

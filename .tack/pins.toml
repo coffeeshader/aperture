@@ -3,6 +3,7 @@ nixpkgs = "nixpkgs"
 
 [inputs.nixpkgs]
 url = "github:NixOS/nixpkgs/nixos-unstable"
+patches = ["https://github.com/NixOS/nixpkgs/pull/555219"]
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
