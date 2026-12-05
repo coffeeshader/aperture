@@ -33,6 +33,12 @@ Or without nh:
 nixos-rebuild switch --flake ~/aperture --elevate=run0
 #+end_src
 
+On a fresh install (before =core.nix= enables =pipe-operators=):
+
+#+begin_src sh
+nixos-rebuild switch --flake ~/aperture --extra-experimental-features 'nix-command flakes pipe-operators'
+#+end_src
+
 Format the Nix files:
 
 #+begin_src sh
