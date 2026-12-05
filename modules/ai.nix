@@ -9,27 +9,12 @@ let
     "${devEnvDir}/maven/wrapper"
     "${devEnvDir}/zig/global-cache"
   ];
-
-  sandboxRootsModule = {
-    key = "aperture#ai-sandbox-writable-roots";
-    imports = [
-      (
-        { lib, ... }:
-        {
-          home.activation.createSandboxWritableRoots = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-            run mkdir -p ${lib.escapeShellArgs sandboxWritableRoots}
-          '';
-        }
-      )
-    ];
-  };
 in
 {
   flake.nixosModules.desktop = m.ai;
 
   flake.nixosModules.ai.imports = [
     m.claude-code
-    m.codex
     m.autolith
     m.antigravity
   ];
@@ -137,60 +122,16 @@ in
     };
 
   flake.homeModules.claude-code =
-    { config, ... }:
+    { config, lib, ... }:
     {
-      imports = [ sandboxRootsModule ];
+      home.activation.createSandboxWritableRoots = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p ${lib.escapeShellArgs sandboxWritableRoots}
+      '';
 
       programs.claude-code = {
         enable = true;
         configDir = "${config.xdg.dataHome}/claude";
       };
-    };
-
-  flake.nixosModules.codex =
-    { pkgs, ... }:
-    {
-      environment.etc."codex/requirements.toml".source =
-        (pkgs.formats.toml { }).generate "codex-requirements.toml"
-          {
-            allowed_approval_policies = [ "on-request" ];
-
-            allowed_sandbox_modes = [
-              "workspace-write"
-              "read-only"
-            ];
-
-            feedback.enabled = false;
-          };
-
-      environment.etc."codex/managed_config.toml".source =
-        (pkgs.formats.toml { }).generate "codex-managed-config.toml"
-          {
-            analytics.enabled = false;
-
-            sandbox_workspace_write.writable_roots = sandboxWritableRoots;
-
-            otel = {
-              exporter = "none";
-              metrics_exporter = "none";
-              trace_exporter = "none";
-              log_user_prompt = false;
-            };
-          };
-    };
-
-  flake.homeModules.codex =
-    { config, lib, ... }:
-    {
-      imports = [ sandboxRootsModule ];
-
-      home.sessionVariables.CODEX_HOME = "${config.xdg.dataHome}/codex";
-
-      home.activation.createCodexHome = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run mkdir -p -m 700 ${lib.escapeShellArg "${config.xdg.dataHome}/codex"}
-      '';
-
-      programs.codex.enable = true;
     };
 
   flake.homeModules.autolith =
