@@ -40,7 +40,7 @@
         )
         |> lib.concatLists;
 
-      sedArgs = subs |> map (s: "-e 's/${s.from}/${s.to}/g'") |> lib.concatStringsSep " ";
+      sedArgs = subs |> map (s: "-e 's/${s.from}/${s.to}/gI'") |> lib.concatStringsSep " ";
 
       guardEre =
         subs
