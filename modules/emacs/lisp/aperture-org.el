@@ -109,7 +109,16 @@
                        (org-level-4        . sapphire)
                        (org-code           . teal)
                        (org-verbatim       . teal)))
-        (set-face-attribute face nil :foreground (catppuccin-get-color color))))))
+        (set-face-attribute face nil :foreground (catppuccin-get-color color))))
+    (let ((crust    (catppuccin-get-color 'crust))
+          (surface0 (catppuccin-get-color 'surface0))
+          (overlay1 (catppuccin-get-color 'overlay1)))
+      (setq org-todo-keyword-faces
+            `(("TODO"      :background ,(catppuccin-get-color 'peach)  :foreground ,crust    :weight bold)
+              ("NEXT"      :background ,(catppuccin-get-color 'mauve)  :foreground ,crust    :weight bold)
+              ("WAIT"      :background ,(catppuccin-get-color 'yellow) :foreground ,crust    :weight bold)
+              ("DONE"      :background ,surface0 :foreground ,(catppuccin-get-color 'green)  :weight bold)
+              ("CANCELLED" :background ,surface0 :foreground ,overlay1 :weight bold))))))
 
 (use-package ox-latex
   :defer t
@@ -143,7 +152,23 @@
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda))
   :config
-  (setq org-modern-star 'replace))
+  (setq org-modern-star 'replace)
+  (with-eval-after-load 'catppuccin-theme
+    (let ((crust    (catppuccin-get-color 'crust))
+          (surface0 (catppuccin-get-color 'surface0))
+          (surface1 (catppuccin-get-color 'surface1))
+          (overlay2 (catppuccin-get-color 'overlay2))
+          (subtext0 (catppuccin-get-color 'subtext0))
+          (subtext1 (catppuccin-get-color 'subtext1))
+          (text     (catppuccin-get-color 'text))
+          (accent   (catppuccin-get-color (if (boundp 'aperture-accent) aperture-accent 'mauve))))
+      (set-face-attribute 'org-modern-date-active nil :background surface0 :foreground text)
+      (set-face-attribute 'org-modern-time-active nil :background accent :foreground crust :weight 'semibold)
+      (set-face-attribute 'org-modern-date-inactive nil :background surface0 :foreground overlay2)
+      (set-face-attribute 'org-modern-time-inactive nil :background surface1 :foreground subtext0)
+      (set-face-attribute 'org-modern-done nil :background surface0 :foreground (catppuccin-get-color 'green))
+      (set-face-attribute 'org-modern-tag nil :background surface0 :foreground subtext1 :inverse-video nil)
+      (setq org-modern-todo-faces org-todo-keyword-faces))))
 
 (use-package org-appear
   :hook (org-mode . org-appear-mode))
