@@ -23,7 +23,11 @@ in
 
       programs.steam = {
         enable = true;
-        package = pkgs.millennium-steam;
+        package = pkgs.millennium-steam.override (prev: {
+          extraEnv = (prev.extraEnv or { }) // {
+            ENABLE_LAYER_MESA_ANTI_LAG = "1";
+          };
+        });
         extraCompatPackages = [ pkgs.proton-ge-bin ];
 
         gamescopeSession.enable = false;
@@ -48,8 +52,6 @@ in
           };
         };
       };
-
-      environment.sessionVariables.ENABLE_LAYER_MESA_ANTI_LAG = "1";
     };
 
   flake.homeModules.mangohud =
