@@ -32,10 +32,7 @@
 
           gpg = {
             format = "ssh";
-            ssh = {
-              allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
-              defaultKeyCommand = "ssh-add -L";
-            };
+            ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
           };
 
           tag.gpgsign = true;
