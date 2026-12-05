@@ -68,9 +68,9 @@ in
 
           ext=''${name##*.}
           if [ "''${ext,,}" = svg ]; then
-            img=image.svg; fit="s"
+            img=image.svg; fit="width: 100vw; height: 100vh;"
           else
-            img=image; fit="Math.min(1, s)"
+            img=image; fit="max-width: 100vw; max-height: 100vh;"
           fi
 
           base="''${XDG_RUNTIME_DIR:-/tmp}/helium-image"
@@ -89,15 +89,9 @@ in
           <style>
           html, body { margin: 0; height: 100%; background: #${config.theme.paletteOled.crust}; }
           body { display: flex; }
-          img { margin: auto; }
+          img { margin: auto; object-fit: contain; $fit }
           </style>
-          <img id="i" src="$img">
-          <script>
-          i.onload = () => {
-            const s = Math.min(innerWidth / i.naturalWidth, innerHeight / i.naturalHeight);
-            i.width = i.naturalWidth * ($fit);
-          };
-          </script>
+          <img src="$img">
           EOF
 
           exec ${lib.getExe helium} --incognito "--app=file://$dir/index.html"
