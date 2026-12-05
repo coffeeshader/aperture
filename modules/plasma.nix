@@ -1,8 +1,8 @@
 { config, inputs, ... }:
 {
-  flake.nixosModules.desktop = config.flake.nixosModules.desktop-kde;
+  flake.nixosModules.desktop = config.flake.nixosModules.plasma;
 
-  flake.nixosModules.desktop-kde =
+  flake.nixosModules.plasma =
     { lib, pkgs, ... }:
     {
       services = {
@@ -45,7 +45,7 @@
       };
     };
 
-  flake.homeModules.desktop-kde =
+  flake.homeModules.plasma =
     {
       config,
       lib,

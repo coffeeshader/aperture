@@ -1,8 +1,8 @@
 { config, ... }:
 {
-  flake.nixosModules.desktop = config.flake.nixosModules.graphics;
+  flake.nixosModules.desktop = config.flake.nixosModules.graphics-dev;
 
-  flake.homeModules.graphics =
+  flake.homeModules.graphics-dev =
     { pkgs, ... }:
     {
       home.packages = [

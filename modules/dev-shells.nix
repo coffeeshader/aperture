@@ -49,7 +49,7 @@ let
   };
 in
 {
-  flake.nixosModules.base = config.flake.nixosModules.dev-environments;
+  flake.nixosModules.base = config.flake.nixosModules.dev-shells;
 
   perSystem =
     { pkgs, ... }:
@@ -67,7 +67,7 @@ in
       ) environments;
     };
 
-  flake.homeModules.dev-environments =
+  flake.homeModules.dev-shells =
     { pkgs, ... }:
     let
       devEnvironments =

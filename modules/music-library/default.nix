@@ -1,6 +1,6 @@
 { ... }:
 {
-  flake.homeModules.library =
+  flake.homeModules.music-library =
     { config, pkgs, ... }:
     {
       home.packages = [

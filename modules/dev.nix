@@ -3,9 +3,9 @@ let
   inherit (config.aperture) devEnvDir;
 in
 {
-  flake.nixosModules.desktop = config.flake.nixosModules.development;
+  flake.nixosModules.desktop = config.flake.nixosModules.dev;
 
-  flake.homeModules.development =
+  flake.homeModules.dev =
     { config, pkgs, ... }:
     let
       freezeFont =
