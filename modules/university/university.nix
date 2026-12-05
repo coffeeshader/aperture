@@ -3,7 +3,7 @@
   flake.homeModules.university =
     { lib, pkgs, ... }:
     let
-      visualParadigm = pkgs.callPackage ../packages/visual-paradigm.nix { };
+      visualParadigm = pkgs.callPackage ./_visual-paradigm.nix { };
 
       sandboxedVisualParadigm = pkgs.writeShellScriptBin "visual-paradigm" ''
         set -eu
