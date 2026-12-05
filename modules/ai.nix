@@ -22,11 +22,16 @@ in
   flake.nixosModules.claude-code =
     { lib, pkgs, ... }:
     let
+      permPath = path: if lib.hasPrefix "/" path then "/${path}" else path;
+
       privatePaths = [
         "~/Vault"
         "~/Notes"
+        "~/.thunderbird"
         "~/.config/syncthing"
         "~/.local/share/syncthing"
+        "~/.config/streamrip"
+        "~/.config/vesktop"
         "~/.config/net.imput.helium"
         "~/.cache/net.imput.helium"
         "~/.librewolf"
@@ -34,9 +39,21 @@ in
         "~/.cache/librewolf"
       ];
 
-      denyAccess = path: [
-        "Read(${path}/**)"
-        "Edit(${path}/**)"
+      cargoCredentials = [
+        "~/.cargo/credentials"
+        "~/.cargo/credentials.toml"
+        "${devEnvDir}/cargo/credentials"
+        "${devEnvDir}/cargo/credentials.toml"
+      ];
+
+      denyDir = path: [
+        "Read(${permPath path}/**)"
+        "Edit(${permPath path}/**)"
+      ];
+
+      denyFile = path: [
+        "Read(${permPath path})"
+        "Edit(${permPath path})"
       ];
     in
     {
@@ -60,10 +77,6 @@ in
               defaultMode = "default";
               disableBypassPermissionsMode = "disable";
 
-              ask = [
-                "Bash(dangerouslyDisableSandbox:true)"
-              ];
-
               allow = [
                 "Bash(git status)"
                 "Bash(git diff *)"
@@ -71,15 +84,15 @@ in
               ];
 
               deny = [
-                "Read(./.env)"
-                "Read(./.env.*)"
+                "Read(**/.env)"
+                "Read(**/.env.*)"
+                "Edit(**/.env)"
+                "Edit(**/.env.*)"
                 "Read(~/.ssh/**)"
-                "Read(~/.cargo/credentials)"
-                "Read(~/.cargo/credentials.toml)"
-                "Read(~/.dev-env/cargo/credentials)"
-                "Read(~/.dev-env/cargo/credentials.toml)"
+                "Edit(~/.ssh/**)"
               ]
-              ++ lib.concatMap denyAccess privatePaths;
+              ++ lib.concatMap denyFile cargoCredentials
+              ++ lib.concatMap denyDir privatePaths;
             };
 
             sandbox = {
@@ -87,7 +100,11 @@ in
               failIfUnavailable = true;
               allowUnsandboxedCommands = true;
 
-              filesystem.allowWrite = sandboxWritableRoots;
+              filesystem = {
+                allowWrite = sandboxWritableRoots;
+                denyRead = [ "~/.ssh" ] ++ cargoCredentials ++ privatePaths;
+                denyWrite = cargoCredentials;
+              };
 
               network.allowedDomains = [
                 "github.com"
