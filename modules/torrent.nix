@@ -76,7 +76,7 @@ in
           ];
           Restart = "on-failure";
           RestartSec = 5;
-          TimeoutStopSec = 1800;
+          TimeoutStopSec = 120;
           UMask = "0077";
         };
       };
