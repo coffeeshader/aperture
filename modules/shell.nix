@@ -52,12 +52,13 @@ in
         extraConfig = ''
           def nru [] {
             let flake = ($env.NH_FLAKE? | default "${repoRoot}")
-            let lock = ".tack/pins.lock.json"
+            let paths = [".tack/pins.lock.json" ".tack/diffs" ".tack/patches"]
             do { cd $flake; tack update }
             nh os switch $flake
-            let changed = (git -C $flake diff --quiet -- $lock | complete | get exit_code) != 0
-            if $changed {
-              git -C $flake commit -m "tack: update pins" -- $lock
+            let changed = ($paths | where {|p| (git -C $flake status --porcelain -- $p | str trim | is-not-empty) })
+            if ($changed | is-not-empty) {
+              git -C $flake add -A -- ...$changed
+              git -C $flake commit -m "tack: update pins" -- ...$changed
             }
           }
         '';
