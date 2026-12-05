@@ -3,7 +3,7 @@ let
   inherit (config.aperture) user;
 in
 {
-  flake.nixosModules.base = config.flake.nixosModules.syncthing;
+  flake.nixosModules.desktop = config.flake.nixosModules.syncthing;
 
   flake.nixosModules.syncthing =
     { config, lib, ... }:

@@ -3,7 +3,7 @@ let
   inherit (config.aperture.vpn) interface port;
 in
 {
-  flake.nixosModules.base = config.flake.nixosModules.vpn;
+  flake.nixosModules.desktop = config.flake.nixosModules.vpn;
 
   flake.nixosModules.vpn =
     { pkgs, ... }:
