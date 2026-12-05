@@ -133,7 +133,6 @@
             colorScheme = "Catppuccin${lib.toSentenceCase flavor}${lib.toSentenceCase accent}";
             iconTheme = "Papirus-Dark";
             clickItemTo = "open";
-            wallpaper = "${config.home.homeDirectory}/Documents/Wallpapers/orange-clouds.jpg";
             cursor = {
               theme = cursor.name;
               inherit (cursor) size;
