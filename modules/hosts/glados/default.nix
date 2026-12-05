@@ -11,6 +11,7 @@ in
       m.base
       m.desktop
       m.vr
+      m.modding
       m.music-library
       m.torrent
       m.glados

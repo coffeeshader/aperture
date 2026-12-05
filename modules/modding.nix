@@ -1,7 +1,5 @@
-{ config, inputs, ... }:
+{ inputs, ... }:
 {
-  flake.nixosModules.desktop = config.flake.nixosModules.modding;
-
   flake.homeModules.modding =
     { pkgs, ... }:
     {
