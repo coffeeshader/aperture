@@ -9,6 +9,7 @@ in
       ./_hardware.nix
       m.base
       m.desktop
+      m.university
       m.chell
     ];
   };

@@ -1,7 +1,5 @@
-{ config, ... }:
+{ ... }:
 {
-  flake.nixosModules.desktop = config.flake.nixosModules.university;
-
   flake.homeModules.university =
     { lib, pkgs, ... }:
     let

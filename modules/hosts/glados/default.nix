@@ -10,6 +10,7 @@ in
       ./_hardware.nix
       m.base
       m.desktop
+      m.university
       m.vr
       m.modding
       m.music-library
