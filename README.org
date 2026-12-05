@@ -8,10 +8,10 @@ My NixOS configuration, as a flake.
 
 #+begin_example
 flake.nix          tack inputs + flake-parts entry via import-tree
+flake/             shared flake options, mkHost, and nixosModules/homeModules wiring
+hosts/             per-host definitions (_hardware.nix + system and home config)
 modules/           dendritic flake-parts modules, one file/folder per feature
-modules/flake/     shared flake options, mkHost, and nixosModules/homeModules wiring
-modules/hosts/     per-host definitions (_hardware.nix + system and home config)
-packages/          reusable callPackage derivations (commit-mono, visual-paradigm)
+packages/          reusable callPackage derivations (commit-mono)
 #+end_example
 
 * Hosts
