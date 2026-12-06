@@ -13,7 +13,8 @@
     (if (or (not envrc-global-mode)
             (file-remote-p default-directory)
             (not (executable-find envrc-direnv-executable))
-            (and envrc-mode (not envrc--running)))
+            (and envrc-mode (not envrc--running))
+            (not (envrc--find-env-dir)))
         (funcall orig)
       (setq aperture-envrc--pending-eglot orig)))
 
