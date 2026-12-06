@@ -69,10 +69,10 @@
                       :foreground (catppuccin-get-color aperture-accent))
   (define-advice doom-modeline-vcs-icon (:filter-args (args) aperture-recolor)
     "Draw the git icon in the branch name's face instead of `doom-modeline-info'."
-    (pcase-let ((`(,icon ,unicode ,text ,face ,icon-set) args))
-      (list icon unicode text
-            (if (eq face 'doom-modeline-info) 'doom-modeline-vcs-default face)
-            icon-set)))
+    (pcase args
+      (`(,icon ,unicode ,text doom-modeline-info . ,rest)
+       `(,icon ,unicode ,text doom-modeline-vcs-default ,@rest))
+      (_ args)))
   (doom-modeline-mode 1))
 
 ;;;; Images
