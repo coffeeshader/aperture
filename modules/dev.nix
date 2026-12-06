@@ -6,32 +6,12 @@ in
   flake.nixosModules.desktop = config.flake.nixosModules.dev;
 
   flake.homeModules.dev =
-    { config, pkgs, ... }:
-    let
-      freezeFont =
-        pkgs.runCommand "CommitMonoAperture-400-Regular.woff2" { nativeBuildInputs = [ pkgs.woff2 ]; }
-          ''
-            cp ${../packages/commit-mono/CommitMonoAperture-400-Regular.otf} font.otf
-            woff2_compress font.otf
-            mv font.woff2 $out
-          '';
-    in
+    { pkgs, ... }:
     {
       home.packages = [
         pkgs.nil
         pkgs.nixfmt
         pkgs.raddebugger
-
-        (pkgs.symlinkJoin {
-          name = "freeze-wrapped";
-          paths = [ pkgs.charm-freeze ];
-          nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
-          postBuild = ''
-            wrapProgram $out/bin/freeze --add-flags "--config full --theme catppuccin-${config.catppuccin.flavor} --border.color #${config.theme.palette.surface1} --output freeze.svg" \
-              --add-flags "--font.family CommitMonoAperture --font.file ${freezeFont}"
-          '';
-          meta.mainProgram = "freeze";
-        })
       ];
 
       home.sessionVariables = {
