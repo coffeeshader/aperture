@@ -202,6 +202,7 @@
 
           shortcuts = {
             "services/com.mitchellh.ghostty.desktop"._launch = "Meta+Return";
+            "services/zellij-inbox.desktop"._launch = "Meta+Shift+Return";
             "services/emacsclient.desktop"._launch = "Meta+E";
             "services/helium.desktop"._launch = "Meta+B";
             "services/rmpc.desktop"._launch = "Meta+M";
