@@ -26,6 +26,15 @@
             fi
           done
 
+          xauth_args=()
+          xauth_file="''${XAUTHORITY:-$HOME/.Xauthority}"
+          if [ -r "$xauth_file" ]; then
+            xauth_args+=(
+              --ro-bind "$xauth_file" "$runtime_dir/xauthority"
+              --setenv XAUTHORITY "$runtime_dir/xauthority"
+            )
+          fi
+
           exec bwrap \
             --unshare-user --unshare-pid --unshare-uts --unshare-cgroup \
             --die-with-parent --new-session \
@@ -44,6 +53,7 @@
             --tmpfs /tmp \
             --ro-bind /tmp/.X11-unix /tmp/.X11-unix \
             --tmpfs "$runtime_dir" \
+            "''${xauth_args[@]}" \
             --bind "$vp_home" "$vp_home" \
             --bind "$uni_dir" "$uni_dir" \
             --setenv HOME "$vp_home" \
