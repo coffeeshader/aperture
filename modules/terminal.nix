@@ -58,6 +58,7 @@ in
 
         settings = {
           show_startup_tips = false;
+          session_serialization = false;
           scroll_buffer_size = 50000;
           pane_frames = true;
           mouse_mode = true;
