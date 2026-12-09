@@ -57,6 +57,7 @@ in
         enable = true;
 
         settings = {
+          default_shell = lib.getExe config.programs.nushell.package;
           show_startup_tips = false;
           session_serialization = false;
           scroll_buffer_size = 50000;
