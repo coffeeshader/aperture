@@ -50,4 +50,4 @@ url = "github:nix-community/emacs-overlay"
 [inputs.emacs-igc-src]
 url  = "github:emacs-mirror/emacs/feature/igc3"
 type = "fetch"
-frozen = "b8b21ea0156e3ef2f8930965cc805cd46cf09d1e"
+frozen = "015624fc3a067edc89030c631c7894d6a9b00414"
