@@ -26,10 +26,6 @@ url = "github:catppuccin/nix"
 url = "github:catppuccin/discord/gh-pages"
 type = "fetch"
 
-[inputs.millennium]
-url = "github:SteamClientHomebrew/Millennium"
-dir = "packages/nix"
-
 [inputs.helium]
 url = "github:amaanq/helium-flake"
 

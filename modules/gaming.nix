@@ -1,4 +1,4 @@
-{ config, inputs, ... }:
+{ config, ... }:
 let
   inherit (config.aperture) user;
   m = config.flake.nixosModules;
@@ -15,15 +15,13 @@ in
   flake.nixosModules.steam =
     { pkgs, ... }:
     {
-      nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-
       users.users.${user}.extraGroups = [ "gamemode" ];
 
       boot.kernelModules = [ "ntsync" ];
 
       programs.steam = {
         enable = true;
-        package = pkgs.millennium-steam.override (prev: {
+        package = pkgs.steamWithMillennium.override (prev: {
           extraEnv = (prev.extraEnv or { }) // {
             ENABLE_LAYER_MESA_ANTI_LAG = "1";
           };
