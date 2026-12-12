@@ -144,9 +144,9 @@
           kwin = {
             virtualDesktops = {
               number = 9;
-              rows = 1;
+              rows = lib.mkDefault 1;
             };
-            effects.desktopSwitching.animation = "fade";
+            effects.desktopSwitching.animation = lib.mkDefault "fade";
           };
 
           powerdevil = {
@@ -227,7 +227,7 @@
                 in
                 {
                   "Switch to Desktop ${n}" = "Meta+${n}";
-                  "Window to Desktop ${n}" = "Meta+Ctrl+${n}";
+                  "Window to Desktop ${n}" = lib.mkDefault "Meta+Ctrl+${n}";
                 }
               ) (lib.range 1 9)
             );

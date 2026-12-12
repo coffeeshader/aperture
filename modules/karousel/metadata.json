@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Id": "focus-or-desktop",
+        "Name": "Focus window or switch desktop",
+        "Description": "Navigate Karousel columns vertically and open new tiles at half width",
+        "ServiceTypes": ["KWin/Script"],
+        "Version": "1.1"
+    },
+    "KPackageStructure": "KWin/Script",
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}
