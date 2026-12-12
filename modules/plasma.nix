@@ -284,6 +284,7 @@
               krunner_sessionsEnabled = false;
               helprunnerEnabled = false;
             };
+            ksmserverrc.General.loginMode = "emptySession";
             kwalletrc.KSecretD.Enabled = false;
             kwalletrc."org.freedesktop.secrets".apiEnabled = false;
             kwinrc."Effect-overview".BorderActivate = 9;
