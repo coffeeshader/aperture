@@ -47,6 +47,7 @@ in
           cat = "bat";
           nrs = "nh os switch";
           ff = "fastfetch";
+          al = "autolith";
         };
 
         extraConfig = ''
