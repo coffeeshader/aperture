@@ -56,6 +56,7 @@ in
             ligature
             nerd-icons
             doom-modeline
+            ultra-scroll
             vertico
             marginalia
             consult

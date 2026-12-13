@@ -21,7 +21,13 @@
   (dashboard-setup-startup-hook))
 
 (global-so-long-mode 1)
-(pixel-scroll-precision-mode 1)
+
+(use-package ultra-scroll
+  :init
+  (setq scroll-margin 3
+        scroll-conservatively 3)
+  :config
+  (ultra-scroll-mode 1))
 
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (add-hook 'text-mode-hook #'visual-line-mode)
