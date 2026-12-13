@@ -66,6 +66,8 @@ in
             zig-mode
             typst-ts-mode
             treesit-fold
+            ws-butler
+            vundo
             meow
             ace-window
             magit

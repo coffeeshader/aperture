@@ -43,6 +43,8 @@
   (global-corfu-mode 1)
   :config
   (corfu-history-mode 1)
+  (with-eval-after-load 'savehist
+    (add-to-list 'savehist-additional-variables 'corfu-history))
   (corfu-popupinfo-mode 1)
   (add-hook 'meow-insert-exit-hook #'corfu-quit))
 

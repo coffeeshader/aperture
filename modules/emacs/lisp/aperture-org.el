@@ -96,7 +96,9 @@
            "* TODO %?\n%U" :empty-lines 1)
           ("l" "Task with link" entry (file "~/Notes/inbox.org")
            "* TODO %?\n%U\n%a" :empty-lines 1))
-        org-refile-targets '((org-agenda-files :maxlevel . 2)))
+        org-refile-targets '((org-agenda-files :maxlevel . 2))
+        org-refile-use-outline-path 'file
+        org-outline-path-complete-in-steps nil)
 
   (with-eval-after-load 'catppuccin-theme
     (setf (plist-get org-format-latex-options :foreground)
@@ -113,10 +115,11 @@
         (set-face-attribute face nil :foreground (catppuccin-get-color color))))
     (let ((crust    (catppuccin-get-color 'crust))
           (surface0 (catppuccin-get-color 'surface0))
-          (overlay1 (catppuccin-get-color 'overlay1)))
+          (overlay1 (catppuccin-get-color 'overlay1))
+          (accent   (catppuccin-get-color (if (boundp 'aperture-accent) aperture-accent 'mauve))))
       (setq org-todo-keyword-faces
             `(("TODO"      :background ,(catppuccin-get-color 'peach)  :foreground ,crust    :weight bold)
-              ("NEXT"      :background ,(catppuccin-get-color 'mauve)  :foreground ,crust    :weight bold)
+              ("NEXT"      :background ,accent                         :foreground ,crust    :weight bold)
               ("WAIT"      :background ,(catppuccin-get-color 'yellow) :foreground ,crust    :weight bold)
               ("DONE"      :background ,surface0 :foreground ,(catppuccin-get-color 'green)  :weight bold)
               ("CANCELLED" :background ,surface0 :foreground ,overlay1 :weight bold))))))
