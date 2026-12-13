@@ -57,6 +57,7 @@ in
             nerd-icons
             doom-modeline
             vertico
+            marginalia
             consult
             orderless
             corfu

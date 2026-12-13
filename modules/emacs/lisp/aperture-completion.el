@@ -17,6 +17,10 @@
               ("M-DEL" . vertico-directory-delete-word))
   :hook (rfn-eshadow-update-overlay . vertico-directory-tidy))
 
+(use-package marginalia
+  :config
+  (marginalia-mode 1))
+
 (use-package orderless
   :init
   (setq completion-styles '(orderless basic)
