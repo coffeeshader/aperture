@@ -1,5 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
+(require 'xdg)
+
 ;;;; Indentation
 (setq-default indent-tabs-mode nil
               tab-always-indent 'complete)
@@ -19,8 +21,7 @@
   (recentf-mode 1))
 
 ;;;; etc
-(setopt custom-file (expand-file-name "emacs/custom.el"
-                                      (or (getenv "XDG_CACHE_HOME") "~/.cache")))
+(setopt custom-file (expand-file-name "emacs/custom.el" (xdg-cache-home)))
 
 (setopt use-short-answers t
         confirm-kill-processes nil

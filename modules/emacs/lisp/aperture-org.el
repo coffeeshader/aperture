@@ -1,5 +1,7 @@
 ;;; -*- lexical-binding: t; -*-
 
+(require 'xdg)
+
 ;;;; org-mode
 
 (defvar aperture-accent)
@@ -43,8 +45,7 @@
         org-yank-image-save-method "images"
         org-preview-latex-default-process 'dvisvgm
         org-preview-latex-image-directory
-        (expand-file-name "emacs/ltximg/"
-                          (or (getenv "XDG_CACHE_HOME") "~/.cache")))
+        (expand-file-name "emacs/ltximg/" (xdg-cache-home)))
   (setf (plist-get org-format-latex-options :scale) 3.1
         (plist-get org-format-latex-options :background) "Transparent")
   (setq org-latex-default-packages-alist
@@ -136,8 +137,7 @@
   :init
   (setq org-roam-directory (file-truename "~/Notes")
         org-roam-db-location
-        (expand-file-name "emacs/org-roam.db"
-                          (or (getenv "XDG_CACHE_HOME") "~/.cache")))
+        (expand-file-name "emacs/org-roam.db" (xdg-cache-home)))
 
   :config
   (setq org-roam-list-files-commands '(fd rg find)
