@@ -3,7 +3,9 @@
 (setopt native-comp-async-report-warnings-errors 'silent)
 
 (add-to-list 'load-path (locate-user-emacs-file "lisp"))
+(setq org-directory (expand-file-name "~/Notes"))
 
+(require 'aperture-theme)
 (require 'aperture-ui)
 (require 'aperture-completion)
 (require 'aperture-prog)

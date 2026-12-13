@@ -4,7 +4,6 @@
 
 ;;;; org-mode
 
-(defvar aperture-accent)
 (defvar org-directory)
 (declare-function consult-ripgrep "consult")
 
@@ -31,8 +30,6 @@
   :defer t
   :commands (org-store-link org-link-preview org-refile
              org-time-stamp org-time-stamp-inactive org-schedule org-deadline)
-  :init
-  (setq org-directory "~/Notes")
   :config
   (setq org-element-cache-persistent t
         org-return-follows-link t
@@ -64,7 +61,7 @@
         org-log-done 'time
         org-log-into-drawer t)
 
-  (setq org-agenda-files '("~/Notes" "~/Notes/daily")
+  (setq org-agenda-files (list org-directory (expand-file-name "daily" org-directory))
         org-agenda-skip-unavailable-files t
         org-agenda-span 'week
         org-agenda-start-on-weekday 1
@@ -92,37 +89,13 @@
             (todo "TODO|WAIT" ((org-agenda-overriding-header "Other tasks")))))))
 
   (setq org-capture-templates
-        '(("t" "Task" entry (file "~/Notes/inbox.org")
+        '(("t" "Task" entry (file "inbox.org")
            "* TODO %?\n%U" :empty-lines 1)
-          ("l" "Task with link" entry (file "~/Notes/inbox.org")
+          ("l" "Task with link" entry (file "inbox.org")
            "* TODO %?\n%U\n%a" :empty-lines 1))
         org-refile-targets '((org-agenda-files :maxlevel . 2))
         org-refile-use-outline-path 'file
-        org-outline-path-complete-in-steps nil)
-
-  (with-eval-after-load 'catppuccin-theme
-    (setf (plist-get org-format-latex-options :foreground)
-          (catppuccin-get-color 'rosewater))
-    (when (boundp 'aperture-accent)
-      (pcase-dolist (`(,face . ,color)
-                     `((org-document-title . ,aperture-accent)
-                       (org-level-1        . ,aperture-accent)
-                       (org-level-2        . blue)
-                       (org-level-3        . lavender)
-                       (org-level-4        . sapphire)
-                       (org-code           . teal)
-                       (org-verbatim       . teal)))
-        (set-face-attribute face nil :foreground (catppuccin-get-color color))))
-    (let ((crust    (catppuccin-get-color 'crust))
-          (surface0 (catppuccin-get-color 'surface0))
-          (overlay1 (catppuccin-get-color 'overlay1))
-          (accent   (catppuccin-get-color (if (boundp 'aperture-accent) aperture-accent 'mauve))))
-      (setq org-todo-keyword-faces
-            `(("TODO"      :background ,(catppuccin-get-color 'peach)  :foreground ,crust    :weight bold)
-              ("NEXT"      :background ,accent                         :foreground ,crust    :weight bold)
-              ("WAIT"      :background ,(catppuccin-get-color 'yellow) :foreground ,crust    :weight bold)
-              ("DONE"      :background ,surface0 :foreground ,(catppuccin-get-color 'green)  :weight bold)
-              ("CANCELLED" :background ,surface0 :foreground ,overlay1 :weight bold))))))
+        org-outline-path-complete-in-steps nil))
 
 (use-package ox-latex
   :defer t
@@ -138,7 +111,7 @@
 (use-package org-roam
   :after org
   :init
-  (setq org-roam-directory (file-truename "~/Notes")
+  (setq org-roam-directory (file-truename org-directory)
         org-roam-db-location
         (expand-file-name "emacs/org-roam.db" (xdg-cache-home)))
 
@@ -155,23 +128,7 @@
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda))
   :config
-  (setq org-modern-star 'replace)
-  (with-eval-after-load 'catppuccin-theme
-    (let ((crust    (catppuccin-get-color 'crust))
-          (surface0 (catppuccin-get-color 'surface0))
-          (surface1 (catppuccin-get-color 'surface1))
-          (overlay2 (catppuccin-get-color 'overlay2))
-          (subtext0 (catppuccin-get-color 'subtext0))
-          (subtext1 (catppuccin-get-color 'subtext1))
-          (text     (catppuccin-get-color 'text))
-          (accent   (catppuccin-get-color (if (boundp 'aperture-accent) aperture-accent 'mauve))))
-      (set-face-attribute 'org-modern-date-active nil :background surface0 :foreground text)
-      (set-face-attribute 'org-modern-time-active nil :background accent :foreground crust :weight 'semibold)
-      (set-face-attribute 'org-modern-date-inactive nil :background surface0 :foreground overlay2)
-      (set-face-attribute 'org-modern-time-inactive nil :background surface1 :foreground subtext0)
-      (set-face-attribute 'org-modern-done nil :background surface0 :foreground (catppuccin-get-color 'green))
-      (set-face-attribute 'org-modern-tag nil :background surface0 :foreground subtext1 :inverse-video nil)
-      (setq org-modern-todo-faces org-todo-keyword-faces))))
+  (setq org-modern-star 'replace))
 
 (use-package org-appear
   :hook (org-mode . org-appear-mode))
