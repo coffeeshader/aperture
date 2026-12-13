@@ -29,9 +29,21 @@
   :config
   (global-treesit-fold-mode 1))
 
+(defun aperture-compilation-buffer-name (mode)
+  "Separate builds by project root and Typst watchers by document."
+  (when (and (equal (downcase mode) "compilation")
+             (not (eq major-mode 'compilation-mode)))
+    (if (and buffer-file-name (derived-mode-p 'typst-ts-mode)
+             (stringp compile-command) (string-prefix-p "typst watch " compile-command))
+        (format "*typst: %s*" (abbreviate-file-name buffer-file-name))
+      (when-let* ((project (project-current))
+                  (root (directory-file-name (project-root project))))
+        (format "*compilation: %s*" (abbreviate-file-name root))))))
+
 (use-package compile
-  :defer t
   :config
+  (add-function :before-until compilation-buffer-name-function
+                #'aperture-compilation-buffer-name)
   (setopt compilation-ask-about-save nil
           compilation-scroll-output t
           compilation-max-output-line-length nil
@@ -62,10 +74,9 @@
 (defun aperture-typst-watch-command ()
   "Make `compile' run typst watch on the current file."
   (when buffer-file-name
-    (setq-local compile-command
-                (concat "typst watch "
-                        (shell-quote-argument
-                         (file-name-nondirectory buffer-file-name))))))
+    (setq-local compilation-directory (file-name-directory buffer-file-name)
+                compile-command (concat "typst watch "
+                                        (shell-quote-argument (file-local-name buffer-file-name))))))
 
 (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
