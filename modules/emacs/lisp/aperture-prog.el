@@ -40,8 +40,22 @@
                   (root (directory-file-name (project-root project))))
         (format "*compilation: %s*" (abbreviate-file-name root))))))
 
+(defun aperture-compile-save-project-files (fn &rest args)
+  "Limit pre-build saves to the current project, or just the invoking file."
+  (let* ((source (current-buffer))
+         (root (when-let* ((project (project-current))) (project-root project)))
+         (compilation-save-buffers-predicate
+          (lambda ()
+            (and buffer-file-name
+                 (if root
+                     (file-in-directory-p buffer-file-name root)
+                   (eq (current-buffer) source))))))
+    (apply fn args)))
+
 (use-package compile
   :config
+  (advice-add 'compile :around #'aperture-compile-save-project-files)
+  (advice-add 'recompile :around #'aperture-compile-save-project-files)
   (add-function :before-until compilation-buffer-name-function
                 #'aperture-compilation-buffer-name)
   (setopt compilation-ask-about-save nil
