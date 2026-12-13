@@ -7,6 +7,7 @@ in
 
   flake.nixosModules.documents.imports = [
     m.latex
+    m.libreoffice
     m.typst
     m.sioyek
   ];
@@ -35,6 +36,12 @@ in
           ]
         ))
       ];
+    };
+
+  flake.homeModules.libreoffice =
+    { pkgs, ... }:
+    {
+      home.packages = [ pkgs.libreoffice-qt ];
     };
 
   flake.homeModules.typst =
