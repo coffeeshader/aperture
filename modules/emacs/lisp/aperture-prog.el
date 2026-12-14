@@ -25,10 +25,6 @@
 (use-package eldoc-box
   :commands eldoc-box-help-at-point)
 
-(use-package treesit-fold
-  :config
-  (global-treesit-fold-mode 1))
-
 (defun aperture-compilation-buffer-name (mode)
   "Separate builds by project root and Typst watchers by document."
   (when (and (equal (downcase mode) "compilation")
