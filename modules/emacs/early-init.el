@@ -14,6 +14,10 @@
 ;; Accept pixel-exact frame sizes
 (setq frame-resize-pixelwise t)
 
+(when (featurep 'pgtk)
+  (setq pgtk-wait-for-event-timeout 0.001
+        pgtk-use-im-context-on-new-connection nil))
+
 ;; Faster runtime
 
 (setq read-process-output-max (* 4 1024 1024))
