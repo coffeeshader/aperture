@@ -44,11 +44,18 @@ in
           preferLocalBuild = true;
           allowSubstitutes = false;
         });
+
+      emacsPgtk = (pkgs.emacsPackagesFor emacsIgcPgtk).emacsWithPackages config.programs.emacs.extraPackages;
+      launcher =
+        name: package:
+        pkgs.writeShellScriptBin name ''
+          exec ${package}/bin/emacs "$@"
+        '';
     in
     {
       programs.emacs = {
         enable = true;
-        package = emacsIgcPgtk;
+        package = pkgs.emacs-pwayl;
         extraPackages =
           epkgs: with epkgs; [
             dashboard
@@ -95,6 +102,11 @@ in
       };
 
       services.emacs.enable = true;
+
+      home.packages = [
+        (launcher "emacs-pwayl" config.programs.emacs.finalPackage)
+        (launcher "emacs-pgtk" emacsPgtk)
+      ];
 
       home.sessionVariables = {
         EDITOR = "emacsclient -c -a \"\"";
