@@ -34,7 +34,7 @@ def main [] {
   )
 
   let scale = match $mode.size.width {
-    5120 => 1.3
+    5120 => 1.25
     2560 => 1.0
     _ => {
       error make {
