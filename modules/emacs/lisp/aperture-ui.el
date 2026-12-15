@@ -36,7 +36,7 @@
 
 (use-package ligature
   :config
-  (ligature-set-ligatures t '("->" "=>"))
+  (ligature-set-ligatures t '("->" "=>" ">=" "<=" "!=" "==" "===" "!=="))
   (global-ligature-mode 1))
 
 (use-package nerd-icons
