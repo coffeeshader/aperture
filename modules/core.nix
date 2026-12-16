@@ -82,10 +82,7 @@ in
         ];
       };
 
-      environment.systemPackages = [
-        pkgs.vim
-        pkgs.git
-      ];
+      environment.systemPackages = [ pkgs.git ];
 
       # Use run0 instead of sudo
       security = {
@@ -113,5 +110,13 @@ in
       ];
 
       programs.btop.enable = true;
+
+      programs.helix = {
+        enable = true;
+        settings.editor = {
+          line-number = "relative";
+          cursor-shape.insert = "bar";
+        };
+      };
     };
 }
