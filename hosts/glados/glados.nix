@@ -12,6 +12,7 @@ in
       m.desktop
       m.university
       m.blender
+      m.obs
       m.vr
       m.modding
       m.music-library
