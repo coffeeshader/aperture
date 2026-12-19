@@ -2,6 +2,43 @@
 
 ;;;; Language Modes / LSP / Code editing stuff
 
+(defvar aperture-comment-tag nil
+  "Name in TODO and NOTE comments, or nil for bare tags.")
+(put 'aperture-comment-tag 'safe-local-variable
+     (lambda (value)
+       (or (null value)
+           (and (stringp value) (string-match-p "\\`[[:alnum:]_.@ -]+\\'" value)))))
+
+(defun aperture--comment-abbrev-p ()
+  "Allow comment tags in programming buffers outside strings."
+  (and (derived-mode-p 'prog-mode)
+       comment-start
+       (not (nth 3 (syntax-ppss)))))
+
+(defun aperture--insert-comment-tag (tag)
+  "Insert TAG, starting a comment if needed."
+  (unless (nth 4 (syntax-ppss))
+    (cond
+     ((derived-mode-p 'lisp-data-mode) (insert ";; "))
+     ((and comment-start-skip (string-match-p comment-start-skip "// "))
+      (insert "// "))
+     (t
+      (insert (string-trim-right comment-start) " ")
+      (unless (string-empty-p comment-end)
+        (save-excursion (insert " " (string-trim-left comment-end)))))))
+  (insert tag)
+  (when aperture-comment-tag
+    (insert "(" aperture-comment-tag ")"))
+  (insert ":"))
+
+(use-package abbrev
+  :hook (prog-mode . abbrev-mode)
+  :config
+  (pcase-dolist (`(,key . ,tag) '(("ttt" . "TODO") ("nnn" . "NOTE")))
+    (define-abbrev global-abbrev-table key ""
+      (lambda () (aperture--insert-comment-tag tag))
+      :system t :case-fixed t :enable-function #'aperture--comment-abbrev-p)))
+
 (use-package eglot
   :hook ((rust-ts-mode
           java-ts-mode

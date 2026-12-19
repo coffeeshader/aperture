@@ -8,6 +8,10 @@
   (defvar aperture-accent 'mauve)
   (load-theme 'catppuccin :no-confirm))
 
+(with-eval-after-load 'whitespace
+  (let ((shade (if (equal (catppuccin-get-color 'base) "#000000") 'surface0 'surface2)))
+    (set-face-attribute 'whitespace-space nil :foreground (catppuccin-get-color shade))))
+
 (with-eval-after-load 'nerd-icons
   (pcase-dolist (`(,name . ,color)
                  '((red . red) (maroon . maroon) (orange . peach) (yellow . yellow)

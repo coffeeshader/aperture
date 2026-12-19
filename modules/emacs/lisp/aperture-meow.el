@@ -29,6 +29,7 @@
    '("9" . meow-digit-argument)
    '("0" . meow-digit-argument)
    '("." . find-file)
+   '("j" . dired-jump)
    '("b" . consult-buffer)
    '("K" . kill-current-buffer)
    '("u" . vundo)

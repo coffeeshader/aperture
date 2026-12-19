@@ -34,6 +34,12 @@
 
 (setq-default display-line-numbers-type 'relative)
 
+(use-package whitespace
+  :hook ((prog-mode text-mode conf-mode) . whitespace-mode)
+  :custom
+  (whitespace-style '(face spaces space-mark))
+  (whitespace-display-mappings '((space-mark ?\s [?·]))))
+
 (use-package ligature
   :config
   (ligature-set-ligatures t '("->" "=>" ">=" "<=" "!=" "==" "===" "!=="))

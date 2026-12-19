@@ -73,6 +73,7 @@ in
             dape
             rust-mode
             zig-mode
+            glsl-mode
             typst-ts-mode
             ws-butler
             vundo

@@ -2,9 +2,10 @@
 
 (require 'xdg)
 
-;;;; Indentation
+;;;; Formatting
 (setq-default indent-tabs-mode nil
               tab-always-indent 'complete)
+(editorconfig-mode 1)
 
 ;;;; Save information across sessions
 (save-place-mode 1)
@@ -26,6 +27,13 @@
 (use-package ws-butler
   :config
   (ws-butler-global-mode 1))
+
+(use-package dired
+  :defer t
+  :custom
+  (dired-dwim-target t)
+  (dired-kill-when-opening-new-dired-buffer t)
+  (dired-listing-switches "-alhv --group-directories-first"))
 
 (use-package vundo
   :commands vundo
