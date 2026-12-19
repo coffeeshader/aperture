@@ -37,8 +37,9 @@
 (use-package whitespace
   :hook ((prog-mode text-mode conf-mode) . whitespace-mode)
   :custom
-  (whitespace-style '(face spaces space-mark))
-  (whitespace-display-mappings '((space-mark ?\s [?·]))))
+  (whitespace-style '(face spaces space-mark tabs tab-mark))
+  (whitespace-display-mappings '((space-mark ?\s [?·])
+                                 (tab-mark ?\t [?» ?\t]))))
 
 (use-package ligature
   :config

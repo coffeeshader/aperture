@@ -134,6 +134,7 @@ in
         ;;; -*- lexical-binding: t; -*-
         (setq catppuccin-flavor '${config.catppuccin.flavor})
         (defvar aperture-accent '${config.catppuccin.accent})
+        (defvar aperture-oled ${if config.theme.oled then "t" else "nil"})
       ''
       + lib.optionalString config.theme.oled (
         config.theme.oledColors

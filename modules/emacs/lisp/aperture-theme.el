@@ -6,11 +6,13 @@
   :config
   (load (locate-user-emacs-file "theme") 'noerror)
   (defvar aperture-accent 'mauve)
+  (defvar aperture-oled nil)
   (load-theme 'catppuccin :no-confirm))
 
 (with-eval-after-load 'whitespace
-  (let ((shade (if (equal (catppuccin-get-color 'base) "#000000") 'surface0 'surface2)))
-    (set-face-attribute 'whitespace-space nil :foreground (catppuccin-get-color shade))))
+  (let ((color (catppuccin-get-color (if aperture-oled 'surface0 'surface2))))
+    (dolist (face '(whitespace-space whitespace-tab))
+      (set-face-attribute face nil :foreground color))))
 
 (with-eval-after-load 'nerd-icons
   (pcase-dolist (`(,name . ,color)
