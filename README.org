@@ -21,7 +21,32 @@ packages/          reusable callPackage derivations (commit-mono)
 
 * Usage
 
-Rebuild the system:
+** First rebuild
+
+Materialize the patched nixpkgs tree in the local Nix store before evaluating
+this flake. On a fresh install without Tack, use the bundled resolver:
+
+#+begin_src sh
+cd ~/aperture
+nix-build .tack -A _patched -o .tack/patched
+#+end_src
+
+If Tack is installed, use this instead. Repeat after pulling a changed
+nixpkgs patch or lock file:
+
+#+begin_src sh
+cd ~/aperture
+tack materialize
+#+end_src
+
+For the first rebuild, enable the experimental features configured in
+=modules/core.nix= on the command line:
+
+#+begin_src sh
+nixos-rebuild switch --flake ~/aperture --extra-experimental-features 'nix-command flakes pipe-operators'
+#+end_src
+
+** Routine rebuilds
 
 #+begin_src sh
 nh os switch
@@ -33,13 +58,7 @@ Or without nh:
 nixos-rebuild switch --flake ~/aperture --elevate=run0
 #+end_src
 
-On a fresh install (before =core.nix= enables =pipe-operators=):
-
-#+begin_src sh
-nixos-rebuild switch --flake ~/aperture --extra-experimental-features 'nix-command flakes pipe-operators'
-#+end_src
-
-Format the Nix files:
+** Format the Nix files
 
 #+begin_src sh
 nix fmt
