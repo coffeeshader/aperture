@@ -157,9 +157,10 @@ in
       autolith = pkgs.symlinkJoin {
         name = "autolith-wrapped";
         paths = [ inputs.autolith.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-        nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
           wrapProgram $out/bin/autolith \
+            --run 'export AUTOLITH_EMACS_SERVER="''${AUTOLITH_EMACS_SERVER:-$XDG_RUNTIME_DIR/emacs/server}"' \
             --set DO_NOT_TRACK 1 \
             --set AUTOLITH_TELEMETRY off \
             --set AUTOLITH_NO_UPDATE_CHECK 1 \
