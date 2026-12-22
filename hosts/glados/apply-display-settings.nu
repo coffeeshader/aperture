@@ -12,7 +12,7 @@ def kscreen [...args: string] {
   $result.stdout
 }
 
-def main [] {
+def main [sdr_white_level: int, peak_luminance: int] {
   let matches = (
     kscreen "--json"
     | from json
@@ -48,9 +48,9 @@ def main [] {
     "vrrpolicy.automatic"
     "hdr.enable"
     "wcg.enable"
-    "sdr-brightness.250"
+    $"sdr-brightness.($sdr_white_level)"
     "sdrGamut.50"
-    "maxBrightnessOverride.560"
+    $"maxBrightnessOverride.($peak_luminance)"
     "colorPowerTradeoff.preferAccuracy"
   ]
 

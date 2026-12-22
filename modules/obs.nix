@@ -72,8 +72,8 @@
               ColorFormat = "P010";
               ColorSpace = "2100PQ";
               ColorRange = "Partial";
-              SdrWhiteLevel = 250;
-              HdrNominalPeakLevel = 560;
+              SdrWhiteLevel = config.hdr.sdrWhiteLevel;
+              HdrNominalPeakLevel = config.hdr.peakLuminance;
             };
           };
         in

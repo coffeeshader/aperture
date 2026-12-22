@@ -12,6 +12,7 @@ in
       m.desktop
       m.university
       m.blender
+      m.hdr
       m.obs
       m.vr
       m.modding
@@ -60,7 +61,12 @@ in
     };
 
   flake.homeModules.glados =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       apply-display-settings = pkgs.writers.writeNuBin "apply-display-settings" {
         makeWrapperArgs = [
@@ -68,6 +74,10 @@ in
           "PATH"
           ":"
           (lib.makeBinPath [ pkgs.kdePackages.libkscreen ])
+          "--add-flag"
+          (toString config.hdr.sdrWhiteLevel)
+          "--add-flag"
+          (toString config.hdr.peakLuminance)
         ];
       } (builtins.readFile ./apply-display-settings.nu);
     in
@@ -87,9 +97,9 @@ in
         }
       ];
 
-      programs.plasma.configFile.kwinrc.Windows_HDR = {
-        MaxLuminance = 560;
-        Reference = 250;
+      hdr = {
+        sdrWhiteLevel = 250;
+        peakLuminance = 560;
       };
 
       programs.plasma.startup.startupScript.monitor.text = lib.getExe apply-display-settings;
