@@ -12,7 +12,7 @@ in
         enable = true;
         openFirewall = true;
         useRoutingFeatures = "none";
-        extraDaemonFlags = [ "--no-logs-no-support" ];
+        disableUpstreamLogging = true;
         extraSetFlags = [ "--operator=${user}" ];
       };
     };
