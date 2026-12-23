@@ -105,7 +105,10 @@ in
           ];
       };
 
-      services.emacs.enable = true;
+      services.emacs = {
+        enable = true;
+        startWithUserSession = "graphical";
+      };
 
       home.packages = [
         (launcher "emacs-pwayl" config.programs.emacs.finalPackage)
