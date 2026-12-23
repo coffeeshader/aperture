@@ -7,7 +7,11 @@ let
         pkgs.clang
         pkgs.clang-tools
         pkgs.lld
+        pkgs.lldb
         pkgs.gnumake
+        pkgs.cmake
+        pkgs.ninja
+        pkgs.pkg-config
       ];
     };
 
@@ -19,6 +23,9 @@ let
         pkgs.rustfmt
         pkgs.clippy
         pkgs.rust-analyzer
+        pkgs.stdenv.cc
+        pkgs.lldb
+        pkgs.pkg-config
       ];
     };
 
@@ -27,6 +34,7 @@ let
       paths = [
         pkgs.zig
         pkgs.zls
+        pkgs.lldb
       ];
     };
 
@@ -35,6 +43,7 @@ let
       paths = [
         pkgs.odin
         pkgs.ols
+        pkgs.lldb
       ];
     };
 
@@ -47,6 +56,13 @@ let
       ];
     };
   };
+
+  javaDebugPluginDir =
+    pkgs:
+    let
+      extension = pkgs.vscode-extensions.vscjava.vscode-java-debug;
+    in
+    "${extension}/share/vscode/extensions/${extension.vscodeExtUniqueId}/server";
 in
 {
   flake.nixosModules.base = config.flake.nixosModules.dev-shells;
@@ -60,9 +76,12 @@ in
       packages = environments;
 
       devShells = builtins.mapAttrs (
-        _: environment:
+        name: environment:
         pkgs.mkShellNoCC {
-          packages = [ environment ];
+          packages = map lib.getBin environment.paths;
+          env = lib.optionalAttrs (name == "java") {
+            JAVA_DEBUG_PLUGIN_DIR = javaDebugPluginDir pkgs;
+          };
         }
       ) environments;
     };
@@ -81,6 +100,9 @@ in
             error make {
               msg: $"unknown environment '($environment)', expected one of: ($environments | str join ', ')"
             }
+          }
+          if $environment == "java" {
+            $env.JAVA_DEBUG_PLUGIN_DIR = "${javaDebugPluginDir pkgs}"
           }
           if ($args | is-empty) {
             nix shell $"aperture#($environment)" --command nu
