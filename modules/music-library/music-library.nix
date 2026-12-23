@@ -4,7 +4,14 @@
     { config, pkgs, ... }:
     {
       home.packages = [
-        (pkgs.writers.writeNuBin "sort-m3u" (builtins.readFile ./sort-m3u.nu))
+        (pkgs.writers.writeNuBin "sort-m3u" {
+          makeWrapperArgs = [
+            "--prefix"
+            "PATH"
+            ":"
+            "${pkgs.coreutils}/bin"
+          ];
+        } (builtins.readFile ./sort-m3u.nu))
         (pkgs.streamrip.overrideAttrs (old: {
           postPatch = (old.postPatch or "") + ''
             substituteInPlace streamrip/client/qobuz.py \
