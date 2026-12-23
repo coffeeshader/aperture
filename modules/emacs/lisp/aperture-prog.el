@@ -43,7 +43,7 @@
   :hook ((rust-ts-mode
           java-ts-mode
           zig-mode
-          python-mode
+          python-ts-mode
           c-ts-mode
           c++-ts-mode
           nix-mode
@@ -55,6 +55,8 @@
         eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider
                                             :semanticTokensProvider)
         eglot-code-action-indications nil)
+  (add-to-list 'eglot-server-programs
+               '(python-ts-mode "ty" "server"))
   (add-to-list 'eglot-server-programs
                '(typst-ts-mode "tinymist"
                  :initializationOptions (:formatterMode "typstyle"))))
@@ -128,6 +130,7 @@
 (add-to-list 'major-mode-remap-alist '(c-mode . c-ts-mode))
 (add-to-list 'major-mode-remap-alist '(c++-mode . c++-ts-mode))
 (add-to-list 'major-mode-remap-alist '(java-mode . java-ts-mode))
+(add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
 
 (setq-default c-ts-mode-indent-style 'bsd
               c-ts-indent-offset 4)

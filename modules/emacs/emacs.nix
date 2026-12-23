@@ -97,6 +97,7 @@ in
               grammars: with grammars; [
                 tree-sitter-rust
                 tree-sitter-java
+                tree-sitter-python
                 tree-sitter-c
                 tree-sitter-cpp
                 tree-sitter-typst
