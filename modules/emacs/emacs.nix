@@ -51,6 +51,9 @@ in
         pkgs.writeShellScriptBin name ''
           exec ${package}/bin/emacs "$@"
         '';
+      editor = pkgs.writeShellScript "emacs-editor" ''
+        exec ${config.programs.emacs.finalPackage}/bin/emacsclient -c --alternate-editor= "$@"
+      '';
     in
     {
       programs.emacs = {
@@ -110,8 +113,8 @@ in
       ];
 
       home.sessionVariables = {
-        EDITOR = "emacsclient -c -a \"\"";
-        VISUAL = "emacsclient -c -a \"\"";
+        EDITOR = "${editor}";
+        VISUAL = "${editor}";
       };
 
       xdg.configFile."emacs/early-init.el".source =
