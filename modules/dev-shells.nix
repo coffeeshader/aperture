@@ -54,6 +54,22 @@ let
         pkgs.maven
         pkgs.jdt-language-server
       ];
+      passthru.shellEnv.JAVA_DEBUG_PLUGIN_DIR = javaDebugPluginDir pkgs;
+    };
+
+    python = pkgs.buildEnv {
+      name = "python-environment";
+      paths = [
+        pkgs.python3
+        pkgs.uv
+        pkgs.ruff
+        pkgs.ty
+      ];
+      passthru.shellEnv = {
+        UV_PYTHON_SEARCH_PATH = "${pkgs.python3}/bin";
+        UV_PYTHON_PREFERENCE = "only-system";
+        UV_PYTHON_DOWNLOADS = "never";
+      };
     };
   };
 
@@ -76,12 +92,10 @@ in
       packages = environments;
 
       devShells = builtins.mapAttrs (
-        name: environment:
+        _: environment:
         pkgs.mkShellNoCC {
           packages = map lib.getBin environment.paths;
-          env = lib.optionalAttrs (name == "java") {
-            JAVA_DEBUG_PLUGIN_DIR = javaDebugPluginDir pkgs;
-          };
+          env = environment.shellEnv or { };
         }
       ) environments;
     };
@@ -89,21 +103,18 @@ in
   flake.homeModules.dev-shells =
     { pkgs, ... }:
     let
-      devEnvironments =
-        builtins.attrNames (mkEnvironments pkgs) |> map (name: ''"${name}"'') |> lib.concatStringsSep " ";
+      devEnvironments = builtins.mapAttrs (_: env: env.shellEnv or { }) (mkEnvironments pkgs);
     in
     {
       programs.nushell.extraConfig = ''
         def --wrapped dev [environment: string, ...args: string] {
-          let environments = [${devEnvironments}]
+          let environments = ${builtins.toJSON devEnvironments}
           if $environment not-in $environments {
             error make {
-              msg: $"unknown environment '($environment)', expected one of: ($environments | str join ', ')"
+              msg: $"unknown environment '($environment)', expected one of: ($environments | columns | str join ', ')"
             }
           }
-          if $environment == "java" {
-            $env.JAVA_DEBUG_PLUGIN_DIR = "${javaDebugPluginDir pkgs}"
-          }
+          load-env ($environments | get $environment)
           if ($args | is-empty) {
             nix shell $"aperture#($environment)" --command nu
           } else {
