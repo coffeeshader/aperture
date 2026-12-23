@@ -79,9 +79,9 @@ in
           dir=$(mktemp -d "$base/XXXXXX")
           ln -s -- "$src" "$dir/$img"
 
-          title=''${name//&/&amp;}
-          title=''${title//</&lt;}
-          title=''${title//>/&gt;}
+          title=''${name//&/"&amp;"}
+          title=''${title//</"&lt;"}
+          title=''${title//>/"&gt;"}
 
           cat > "$dir/index.html" <<EOF
           <!doctype html>
