@@ -21,7 +21,7 @@
             followTags = true;
           };
 
-          sendmail.annotate = true;
+          sendemail.annotate = true;
           pull.rebase = true;
           init.defaultBranch = "master";
 
