@@ -21,14 +21,31 @@ packages/          reusable callPackage derivations (commit-mono)
 
 * Usage
 
-** First rebuild
+** First switch
 
-For the first rebuild, enable the experimental features configured in
-=modules/core.nix= on the command line:
+On reinstall, restore Syncthing first. Use =.#chell= for the laptop or
+=.#glados= for the desktop. Omit ~--elevate=sudo~ as root.
 
 #+begin_src sh
-nixos-rebuild switch --flake ~/aperture --extra-experimental-features 'nix-command flakes pipe-operators'
+cd /home/coffeeshader/aperture
+nixos-rebuild switch --flake .#chell --elevate=sudo \
+  --option extra-experimental-features 'nix-command flakes pipe-operators'
 #+end_src
+
+Keep a root shell open: =sudo= is disabled and no initial password is set.
+Run =passwd coffeeshader= if needed. Log in as =coffeeshader= and check
+that =run0 id -u= prints =0=.
+
+** Machine identities
+
+- *Syncthing:* With the service stopped, restore this host's =cert.pem=
+  and =key.pem= in =~/.config/syncthing/= as =coffeeshader= (0600).
+  If lost, update =allDevices= in [[file:modules/syncthing.nix][modules/syncthing.nix]] with the new ID,
+  rebuild the other host and re-pair peers.
+- *SSH/Git:* Restore =~/.ssh/id_ed25519_sk_ciri=, =~/.ssh/id_ed25519_sk_uni=
+  and their =.pub= files. Use the matching hardware keys.
+- *AirVPN:* Run =update-airvpn /path/to/profile.conf= with a trusted profile.
+- *Tailscale:* Run =tailscale up= and sign in.
 
 ** Routine rebuilds
 
