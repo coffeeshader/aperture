@@ -93,7 +93,7 @@
           contents = uni;
         }
         {
-          condition = "hasconfig:remote.*.url:git@github-uni:**";
+          condition = "hasconfig:remote.*.url:git@github-uni:*/*";
           contents = uni;
         }
       ];
