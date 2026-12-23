@@ -73,10 +73,21 @@ in
             img=image; fit="max-width: 100vw; max-height: 100vh;"
           fi
 
-          base="''${XDG_RUNTIME_DIR:-/tmp}/helium-image"
-          mkdir -p -- "$base"
-          find "$base" -mindepth 1 -maxdepth 1 -type d -mmin +60 -exec rm -rf -- {} +
-          dir=$(mktemp -d "$base/XXXXXX")
+          runtime=''${XDG_RUNTIME_DIR:?helium-image requires XDG_RUNTIME_DIR}
+          base="$runtime/helium-image"
+          if [[ $runtime != /* || ! -d $runtime || -L $runtime || -L $base ||
+                $(stat -c %u:%a -- "$runtime") != "$UID:700" ]]; then
+            echo "helium-image: expected a private, user-owned runtime directory (0700)" >&2
+            exit 1
+          fi
+
+          umask 077
+          install -d -m 700 -- "$base"
+          # Helium may hand the page to an existing process and exit immediately.
+          find "$base" -mindepth 1 -maxdepth 1 -type d -name 'view.??????' -mmin +60 \
+            -exec rm -f -- '{}/index.html' '{}/image' '{}/image.svg' \; \
+            -exec rmdir --ignore-fail-on-non-empty -- {} \;
+          dir=$(mktemp -d "$base/view.XXXXXX")
           ln -s -- "$src" "$dir/$img"
 
           title=''${name//&/"&amp;"}
