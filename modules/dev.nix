@@ -11,7 +11,6 @@ in
       home.packages = [
         pkgs.nil
         pkgs.nixfmt
-        pkgs.raddebugger
       ];
 
       home.sessionVariables = {

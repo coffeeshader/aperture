@@ -23,22 +23,6 @@ packages/          reusable callPackage derivations (commit-mono)
 
 ** First rebuild
 
-Materialize the patched nixpkgs tree in the local Nix store before evaluating
-this flake. On a fresh install without Tack, use the bundled resolver:
-
-#+begin_src sh
-cd ~/aperture
-nix-build .tack -A _patched -o .tack/patched
-#+end_src
-
-If Tack is installed, use this instead. Repeat after pulling a changed
-nixpkgs patch or lock file:
-
-#+begin_src sh
-cd ~/aperture
-tack materialize
-#+end_src
-
 For the first rebuild, enable the experimental features configured in
 =modules/core.nix= on the command line:
 
