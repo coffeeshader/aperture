@@ -24,7 +24,6 @@ in
   flake.nixosModules.browser.imports = [
     m.helium
     m.librewolf
-    m.ladybird
   ];
 
   flake.homeModules.helium =
