@@ -8,7 +8,7 @@
 
       #XR_RUNTIME_JSON=<monado>/share/openxr/1/openxr_monado.json
       services.monado = {
-        enable = true;
+        enable = false;
         defaultRuntime = false;
       };
     };
