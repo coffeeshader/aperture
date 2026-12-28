@@ -73,6 +73,7 @@
         settings = {
           discordBranch = "stable";
           arRPC = true;
+          nativeTitleBar = true;
           tray = true;
           minimizeToTray = true;
           hardwareAcceleration = true;
