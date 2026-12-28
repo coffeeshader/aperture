@@ -132,6 +132,7 @@
           workspace = {
             colorScheme = "Catppuccin${lib.toSentenceCase flavor}${lib.toSentenceCase accent}";
             iconTheme = "Papirus-Dark";
+            wallpaperPlainColor = "0,0,0";
             clickItemTo = "open";
             cursor = {
               theme = cursor.name;
