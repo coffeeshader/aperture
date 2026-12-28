@@ -18,9 +18,9 @@
     "type": "github",
     "owner": "lambda-symbolics",
     "repo": "autolith",
-    "rev": "6d1184a0d1c5574ad43a2ae2e980279ec986877b",
-    "narHash": "sha256-4VvUZTyV9CiW+fR8DGaICkWarHnpr05v8jePS06l1I0=",
-    "lastModified": 1798309225,
+    "rev": "8b2fd693791843f0702a69359df5dc85549f8a38",
+    "narHash": "sha256-AkgLK/fESr2DkT0+f8PU8sFtn0x6rdCzCB9Tsznpsvo=",
+    "lastModified": 1798482886,
     "public": true
   },
   "catppuccin": {
