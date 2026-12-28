@@ -29,6 +29,17 @@
         pkgs.kdePackages.baloo-widgets
       ];
 
+      environment.systemPackages = [
+        (pkgs.symlinkJoin {
+          inherit (pkgs.klassy) pname version;
+          paths = [ pkgs.klassy ];
+          # Use the current KDE colour scheme for panels and widgets.
+          postBuild = ''
+            rm "$out"/share/plasma/desktoptheme/klassy-{dark,light}/colors
+          '';
+        })
+      ];
+
       programs.kde-pim.enable = false;
 
       programs.kdeconnect.enable = true;
@@ -41,7 +52,6 @@
       qt = {
         enable = true;
         platformTheme = "kde";
-        style = "breeze";
       };
     };
 
@@ -130,6 +140,12 @@
           enable = true;
 
           workspace = {
+            theme = "klassy-dark";
+            widgetStyle = "Klassy";
+            windowDecorations = {
+              library = "org.kde.klassy";
+              theme = "Klassy";
+            };
             colorScheme = "Catppuccin${lib.toSentenceCase flavor}${lib.toSentenceCase accent}";
             iconTheme = "Papirus-Dark";
             wallpaperPlainColor = "0,0,0";

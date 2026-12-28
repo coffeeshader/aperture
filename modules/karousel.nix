@@ -25,7 +25,6 @@
     {
       home.packages = [
         karousel
-        pkgs.kde-rounded-corners
         pkgs.kwin-script-geometry-change
       ];
 
@@ -45,6 +44,24 @@
             navigationWrapping = false;
           };
         };
+
+        window-rules = [
+          {
+            description = "Force window decorations for Steam";
+            match = {
+              window-class = {
+                value = "steam";
+                type = "exact";
+                match-whole = false;
+              };
+              window-types = [ "normal" ];
+            };
+            apply.noborder = {
+              value = false;
+              apply = "force";
+            };
+          }
+        ];
 
         shortcuts = {
           ksmserver."Lock Session" = [
@@ -117,25 +134,8 @@
               karouselEnabled = true;
               focus-or-desktopEnabled = true;
               kwin4_effect_geometry_changeEnabled = true;
-              kwin4_effect_shapecornersEnabled = true;
             };
             "Effect-kwin4_effect_geometry_change".Duration = 300;
-            "Round-Corners" = {
-              Size = 0;
-              InactiveCornerRadius = 0;
-              ShadowSize = 0;
-              InactiveShadowSize = 0;
-              AnimationDuration = 0;
-              DisableOutlineTile = false;
-              OutlineThickness = 0;
-              InactiveOutlineThickness = 0;
-              SecondOutlineThickness = 0;
-              InactiveSecondOutlineThickness = 0;
-              OuterOutlineThickness = 2;
-              InactiveOuterOutlineThickness = 0;
-              ActiveOuterOutlineUsePalette = true;
-              ActiveOuterOutlineUseCustom = false;
-            };
             "Script-focus-or-desktop" = {
               inherit outerGap innerGap tiledDesktops;
             };
@@ -183,12 +183,29 @@
               BorderSizeAuto = false;
             };
           };
-          breezerc."Windeco Exception 0" = {
-            Enabled = true;
-            ExceptionPattern = ".*";
-            ExceptionType = 0;
-            HideTitleBar = true;
-            Mask = 0;
+          "klassy/klassyrc" = {
+            Windeco = {
+              WindowCornerRadius = 8;
+              RoundAllCornersWhenNoBorders = true;
+              AnimationsEnabled = false;
+            };
+            "Windeco Exception 0" = {
+              Enabled = true;
+              ExceptionWindowPropertyPattern = ".*";
+              HideTitleBarChecked = true;
+              HideTitleBar = "Always";
+            };
+            ShadowStyle = {
+              ShadowSizeActive = "None";
+              ShadowSizeInactive = "None";
+            };
+            WindowOutlineStyle = {
+              WindowOutlineThickness = 2;
+              WindowOutlineStyleActive = "AccentColor";
+              WindowOutlineAccentColorOpacityActive = 100;
+              WindowOutlineStyleInactive = "None";
+              ColorizeWindowOutlineWithButton = false;
+            };
           };
         };
       };
