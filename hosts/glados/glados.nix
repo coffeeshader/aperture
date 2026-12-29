@@ -98,7 +98,7 @@ in
       ];
 
       hdr = {
-        sdrWhiteLevel = 250;
+        sdrWhiteLevel = 225;
         peakLuminance = 560;
       };
 
